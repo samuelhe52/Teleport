@@ -2635,6 +2635,56 @@
           }
         }
       }
+    },
+    "China Map Coordinates (GCJ-02)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中国地图坐标（GCJ-02）"
+          }
+        }
+      }
+    },
+    "Automatic (mainland China only)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动（仅限中国大陆）"
+          }
+        }
+      }
+    },
+    "Always convert" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终转换"
+          }
+        }
+      }
+    },
+    "Never convert" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从不转换"
+          }
+        }
+      }
+    },
+    "Apple Maps uses GCJ-02 only in mainland China. In Hong Kong and Macau, Amap uses GCJ-02 but Google Maps does not; if the map there looks offset, choose Always convert." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 地图仅在中国大陆使用 GCJ-02。在香港和澳门，高德地图使用 GCJ-02，但 Google 地图不使用；如果当地地图看起来有偏移，请选择“始终转换”。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

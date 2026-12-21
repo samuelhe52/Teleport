@@ -64,6 +64,25 @@ struct LocationCoordinate: Equatable, Hashable, Codable, Sendable {
     }
 }
 
+/// Whether Teleport converts the GCJ-02 coordinates Apple Maps shows in China to the WGS-84
+/// coordinates the device expects. Apple Maps uses GCJ-02 only in China. Chosen in Settings.
+enum CoordinateTransformMode: String, CaseIterable, Identifiable, Sendable {
+    /// Convert only inside mainland China.
+    case automatic
+    /// Convert every coordinate.
+    case always
+    /// Never convert.
+    case never
+
+    static let defaultsKey = "coordinateTransformMode"
+
+    var id: String { rawValue }
+
+    static var current: CoordinateTransformMode {
+        UserDefaults.standard.string(forKey: defaultsKey).flatMap(Self.init(rawValue:)) ?? .automatic
+    }
+}
+
 enum ChinaCoordinateTransform {
     private static let a = 6378245.0
     private static let ee = 0.00669342162296594323
@@ -85,15 +104,95 @@ enum ChinaCoordinateTransform {
         return gcj02ToWGS84(displayedCoordinate)
     }
 
-    private static func appliesToChinaRegion(_ coordinate: LocationCoordinate) -> Bool {
-        let latitude = coordinate.latitude
-        let longitude = coordinate.longitude
+    /// A latitude/longitude box: `north`/`south` are latitudes, `west`/`east` longitudes.
+    private struct RegionBox: Sendable {
+        let north: Double
+        let west: Double
+        let south: Double
+        let east: Double
 
-        guard (18.0...54.5).contains(latitude), (73.5...135.1).contains(longitude) else {
+        func contains(_ coordinate: LocationCoordinate) -> Bool {
+            (south...north).contains(coordinate.latitude)
+                && (west...east).contains(coordinate.longitude)
+        }
+    }
+
+    /// A closed outline of (latitude, longitude) points, for borders a box cannot follow.
+    private struct RegionPolygon: Sendable {
+        let points: [(latitude: Double, longitude: Double)]
+
+        func contains(_ coordinate: LocationCoordinate) -> Bool {
+            var inside = false
+            var previous = points[points.count - 1]
+            for point in points {
+                if (point.latitude > coordinate.latitude) != (previous.latitude > coordinate.latitude) {
+                    let crossing =
+                        (previous.longitude - point.longitude) * (coordinate.latitude - point.latitude)
+                        / (previous.latitude - point.latitude) + point.longitude
+                    if coordinate.longitude < crossing {
+                        inside.toggle()
+                    }
+                }
+                previous = point
+            }
+            return inside
+        }
+    }
+
+    /// Hong Kong, following the Shenzhen River and Deep Bay so Shenzhen stays in mainland China.
+    /// GCJ-02 is not required there.
+    private static let hongKong = RegionPolygon(points: [
+        (22.13, 113.82), (22.13, 114.45), (22.56, 114.45), (22.555, 114.23),
+        (22.54, 114.15), (22.53, 114.11), (22.515, 114.06), (22.51, 114.00),
+        (22.50, 113.95), (22.44, 113.90), (22.40, 113.82),
+    ])
+
+    /// Boxes that together approximate mainland China.
+    private static let mainlandChinaBoxes: [RegionBox] = [
+        RegionBox(north: 49.2204, west: 79.4462, south: 42.8899, east: 96.3300),
+        RegionBox(north: 54.1415, west: 109.6872, south: 39.3742, east: 135.0002),
+        RegionBox(north: 42.8899, west: 73.1246, south: 29.5297, east: 124.1433),
+        RegionBox(north: 29.5297, west: 82.9684, south: 26.7186, east: 97.0352),
+        RegionBox(north: 29.5297, west: 97.0253, south: 20.4141, east: 124.3674),
+        RegionBox(north: 20.4141, west: 107.9758, south: 17.8715, east: 111.7441),
+    ]
+
+    /// Areas inside those boxes where Apple Maps uses WGS-84 and nothing should be converted.
+    private static let excludedBoxes: [RegionBox] = [
+        // Macau (peninsula, Taipa, Cotai, Coloane); GCJ-02 is not required there
+        RegionBox(north: 22.215, west: 113.528, south: 22.105, east: 113.600),
+        // Taiwan main island
+        RegionBox(north: 25.35, west: 120.00, south: 21.85, east: 122.10),
+        // Penghu
+        RegionBox(north: 23.80, west: 119.30, south: 23.15, east: 119.75),
+        // Kinmen
+        RegionBox(north: 24.50, west: 118.21, south: 24.37, east: 118.48),
+        // Matsu
+        RegionBox(north: 26.40, west: 119.90, south: 25.95, east: 120.52),
+        // Northern Vietnam / Laos border areas
+        RegionBox(north: 22.2840, west: 101.8652, south: 20.0988, east: 106.6650),
+        RegionBox(north: 21.5422, west: 106.4525, south: 20.4878, east: 108.0510),
+        // Russia and Mongolia edges
+        RegionBox(north: 55.8175, west: 109.0323, south: 50.3257, east: 119.1270),
+        RegionBox(north: 55.8175, west: 127.4568, south: 49.5574, east: 137.0227),
+        RegionBox(north: 44.8922, west: 131.2662, south: 42.5692, east: 137.0227),
+    ]
+
+    static func isInMainlandChina(_ coordinate: LocationCoordinate) -> Bool {
+        mainlandChinaBoxes.contains(where: { $0.contains(coordinate) })
+            && !excludedBoxes.contains(where: { $0.contains(coordinate) })
+            && !hongKong.contains(coordinate)
+    }
+
+    private static func appliesToChinaRegion(_ coordinate: LocationCoordinate) -> Bool {
+        switch CoordinateTransformMode.current {
+        case .automatic:
+            return isInMainlandChina(coordinate)
+        case .always:
+            return true
+        case .never:
             return false
         }
-
-        return true
     }
 
     private static func wgs84ToGCJ02(_ coordinate: LocationCoordinate) -> LocationCoordinate {
