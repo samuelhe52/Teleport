@@ -4,6 +4,22 @@
 
 All notable changes to Teleport are documented in this file.
 
+## v0.5.0 - 2026-12-23
+
+### Added
+
+- Added Traditional Chinese localization and a language picker in Settings. Thanks to @shang-che.
+- Added a display of the detected Apple Maps data set and the coordinate sent to the device.
+
+### Changed
+
+- Coordinate conversion now follows the Apple Maps data set your Mac receives, which you can override in Settings. This replaces the always/never convert options.
+- Saved locations and search history are now stored as WGS-84. Existing entries are converted once, and the old copies are kept.
+
+### Fixed
+
+- Fixed locations outside mainland China being shifted by the China coordinate conversion.
+
 ## v0.4.1 - 2026-05-18
 
 ### Added

@@ -181,7 +181,7 @@ struct TeleportSettingsView: View {
             "-c",
             "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; /usr/bin/open \"$0\"",
             Bundle.main.bundlePath,
-            String(ProcessInfo.processInfo.processIdentifier),
+            String(ProcessInfo.processInfo.processIdentifier)
         ]
         do {
             try waitThenOpen.run()

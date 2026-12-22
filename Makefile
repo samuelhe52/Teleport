@@ -1,4 +1,4 @@
-.PHONY: format lint build launch
+.PHONY: format lint build launch dmg
 
 XCODEBUILD ?= xcodebuild
 PROJECT ?= Teleport.xcodeproj
@@ -22,3 +22,7 @@ launch: build
 	pkill -x "$(SCHEME)" || true
 	sleep 0.5
 	open "$(APP_BUNDLE)"
+
+# Signed and notarized DMG; requires NOTARY_PROFILE, VERSION=x.y.z optional
+dmg:
+	@scripts/build-dmg.sh
