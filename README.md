@@ -6,7 +6,7 @@
   <p>Simulate iOS device locations from your Mac, on simulators and physical devices over USB or Wi-Fi.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/platform-macOS-34C759" alt="macOS app" />
+    <img src="https://img.shields.io/badge/platform-macOS%2014%2B-34C759" alt="macOS 14 or later" />
     <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" />
     <a href="https://github.com/samuelhe52/Teleport/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20release-007AFF?logo=apple&logoColor=white" alt="Download the latest Teleport release" /></a>
   </p>
@@ -16,11 +16,38 @@
 
 ---
 
-Teleport is built with SwiftUI and MapKit. Click somewhere on the map, hit Simulate, and your device thinks it's there.
+Test geofences, navigation and movement tracking without leaving your desk. Click the map, hit Simulate, and your iPhone or simulator thinks it's there.
 
 ![Teleport – location simulation](Resources/screenshot-main.jpg)
 
+## Features
+
+- **Simulators and real iPhones** — over USB or Wi-Fi, from the same app
+- **Pick any location** — click the map, search by name, or type coordinates, and save the places you come back to
+- **Virtual joystick** — move the simulated location around in real time
+- **Routes** — draw straight lines between stops, or follow real roads with Apple Maps driving or walking directions
+- **Playback control** — use recorded timing, a fixed interval, or a target travel speed
+- **Route library and GPX** — save, rename, edit, and duplicate routes, or import and export them as GPX
+
 ![Teleport – route builder](Resources/screenshot-route.jpg)
+
+## Requirements
+
+For simulators:
+
+- macOS 14 or later
+- Xcode, installed and opened at least once
+
+Physical iPhones, including those on iOS 27, also need:
+
+- Developer Mode enabled on the iPhone
+- `python3` and `pymobiledevice3` 5.0 or newer:
+
+  ```sh
+  python3 -m pip install --upgrade pymobiledevice3
+  ```
+
+- For Wi-Fi: pair over USB first, then keep the iPhone unlocked on the same network
 
 ## Install
 
@@ -36,40 +63,23 @@ brew install --cask teleport-location
 
 Download the latest `.dmg` from [Releases](https://github.com/samuelhe52/Teleport/releases), drag `Teleport.app` to Applications, and launch it.
 
-## What It Does
+## Getting Started
 
-**Full device support** — works with iOS Simulators and real iPhones over USB or Wi-Fi, all from the same app.
+1. Select a device and click `Connect`.
+2. Pick a location on the map, by search, or by coordinates.
+3. Click `Simulate`, and `Stop` when you're done.
 
-**Virtual joystick** — move the simulated location around in real time without picking a new point every time. Good for testing location-aware interactions on the fly.
+A physical iPhone asks for your Mac's administrator password when its connection tunnel starts.
 
-**Custom routes** — draw a straight-line path between any stops, or use Apple Maps navigation to snap the route to real roads. Both can be played back at fixed intervals, or a target travel speed. Save/load/edit routes are fully supported.
+## Troubleshooting
 
-**GPX import and export** — bring in existing routes or save yours out for use elsewhere.
-
-A few other things:
-
-- Click anywhere on the map, search by name, or type in coordinates to set a location
-- Save routes inside the app and reload, rename, edit, or duplicate them later
-- Session controls show clear status and let you stop or reset at any point
-
-## Disclaimer
-
-Teleport is meant for developer testing and debugging. Using it for anything else is on you — the app and its developer aren't responsible for whatever happens.
-
-## Requirements
-
-- macOS
-- Xcode installed and opened at least once (so `xcrun`, `simctl`, and `devicectl` are on your path)
-- For physical devices: Developer Mode enabled on the iPhone, plus `python3` and `pymobiledevice3 >= 5.0`
-- For Wi-Fi: pair over USB first, then keep the device unlocked on the same network
-
-If macOS says developer tools are missing:
+**macOS says developer tools are missing**
 
 ```sh
 xcode-select --install
 ```
 
-If `xcrun` is pointing at the wrong Xcode install:
+**`xcrun` points at the wrong Xcode**
 
 ```sh
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
@@ -77,47 +87,33 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
 Then open Xcode once to let it finish setup.
 
-Install or upgrade the Python dependency with whichever `python3` your shell resolves:
+**Teleport can't find `pymobiledevice3`**
 
-```sh
-python3 -m pip install --upgrade pymobiledevice3
-```
+Install it with the `python3` Teleport reports in the app. It shows the exact command to run.
 
-Teleport requires `pymobiledevice3` 5.0 or newer for physical-device simulation.
+**An iPhone doesn't show up over Wi-Fi**
+
+Connect it over USB once, then check that it's unlocked and on the same network as your Mac.
+
+**Search only returns places in China**
+
+In mainland China, Apple Maps search tends to stay within the country. Searching overseas usually needs a VPN, but you can still pan the map anywhere and pick a spot by hand.
 
 ## Build from Source
 
-### Xcode
-
-1. Open `Teleport.xcodeproj`.
-2. Select the `Teleport` scheme.
-3. Build and run.
-
-### Command line
+Open `Teleport.xcodeproj` in Xcode and run the `Teleport` scheme, or use the command line:
 
 ```sh
-xcodebuild -project Teleport.xcodeproj -scheme Teleport -destination 'platform=macOS' build
+make build    # Debug build
+make launch   # build, then (re)launch the app
+make format   # format the code with swift format
+make lint     # check formatting
 ```
 
-## Basic Usage
+## Disclaimer
 
-1. Launch Teleport and select a device.
-2. Connect to it.
-3. Pick a location — click the map, search, or enter coordinates.
-4. Hit `Simulate`. That's it.
-5. Build a route if you need to simulate movement.
-6. Save routes for later, or import/export GPX files.
-7. Hit `Stop` when you're done.
+Teleport is meant for developer testing and debugging. Using it for anything else is on you — the app and its developer aren't responsible for whatever happens.
 
-For physical devices, Teleport might ask for admin approval on first run, walk you through a missing Python dependency, or need a USB connection before Wi-Fi discovery kicks in.
+---
 
-## Development
-
-- `make format` runs `swift format -r -p -i .`
-- `make lint` runs `swift format lint -r -p .`
-
-## Notes
-
-Teleport was originally called iOSAnywhere.
-
-If you're in mainland China, Apple Maps search tends to only return locations inside China. Searching for overseas places usually needs a VPN. You can still pan the map to anywhere and pick a spot manually.
+Teleport is built with SwiftUI and MapKit, and was originally called iOSAnywhere.
