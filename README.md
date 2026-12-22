@@ -11,7 +11,7 @@
     <a href="https://github.com/samuelhe52/Teleport/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20release-007AFF?logo=apple&logoColor=white" alt="Download the latest Teleport release" /></a>
   </p>
 
-  <p><a href="README.zh-CN.md">简体中文</a> · <a href="#install">Install</a></p>
+  <p><a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="#install">Install</a></p>
 </div>
 
 ---
@@ -28,6 +28,7 @@ Test geofences, navigation and movement tracking without leaving your desk. Clic
 - **Routes** — draw straight lines between stops, or follow real roads with Apple Maps driving or walking directions
 - **Playback control** — use recorded timing, a fixed interval, or a target travel speed
 - **Route library and GPX** — save, rename, edit, and duplicate routes, or import and export them as GPX
+- **Interface language** — English, Simplified Chinese or Traditional Chinese, chosen in Settings independently of the system language
 
 ![Teleport – route builder](Resources/screenshot-route.jpg)
 

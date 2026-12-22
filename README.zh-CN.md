@@ -11,7 +11,7 @@
     <a href="https://github.com/samuelhe52/Teleport/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC-007AFF?logo=apple&logoColor=white" alt="下载最新版 Teleport" /></a>
   </p>
 
-  <p><a href="README.md">English</a> · <a href="#安装">安装</a></p>
+  <p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="#安装">安装</a></p>
 </div>
 
 ---
@@ -28,6 +28,7 @@
 - **路线** — 在停靠点之间连直线，或按 Apple 地图的驾车、步行导航贴合真实道路
 - **回放控制** — 按记录的时间、固定间隔或目标速度回放
 - **路线库与 GPX** — 保存、重命名、编辑、复制路线，支持 GPX 导入与导出
+- **界面语言** — 英文、简体中文、繁体中文，可在设置中切换，不受系统语言影响
 
 ![Teleport – 路线构建](Resources/screenshot-route.jpg)
 
