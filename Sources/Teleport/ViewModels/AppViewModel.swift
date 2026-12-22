@@ -54,6 +54,7 @@ final class AppViewModel {
     }
     var showsUSBPrivilegeNotice: Bool = false
     var showsPythonDependencyGuide: PythonDependencyInstallGuide?
+    // The coordinate fields hold map coordinates. Everything else in the model is WGS-84.
     var latitudeText: String = "37.3346"
     var longitudeText: String = "-122.0090"
     var statusMessage: UserFacingText = .localized(TeleportStrings.readyToDiscoverDevices)
@@ -83,6 +84,9 @@ final class AppViewModel {
     var routePlaybackSpeedMultiplier: Double = 8.0
     var routePlaybackFixedIntervalSeconds: Double = 0.25
     var routePlaybackTravelSpeedMetersPerSecond: Double = 5.0
+
+    /// The WGS-84 location last shown in the coordinate fields, with the text it was shown as.
+    private var shownLocation: (latitudeText: String, longitudeText: String, coordinate: LocationCoordinate)?
 
     @ObservationIgnored var movementLoopTask: Task<Void, Never>?
     @ObservationIgnored var routePlaybackTask: Task<Void, Never>?
@@ -153,7 +157,32 @@ final class AppViewModel {
         !savedLocations.isEmpty
     }
 
+    /// The WGS-84 location in the coordinate fields.
+    ///
+    /// Converts the text only if it was picked on the map or typed. Near a border, converting a known location
+    /// to map coordinates and back can move it by about 600 m.
     var currentCoordinate: LocationCoordinate? {
+        if let shownLocation, shownLocation.latitudeText == latitudeText,
+            shownLocation.longitudeText == longitudeText
+        {
+            return shownLocation.coordinate
+        }
+
+        return currentMapCoordinate.map(ChinaCoordinateTransform.simulationCoordinate(fromDisplayed:))
+    }
+
+    func showInCoordinateFields(_ coordinate: LocationCoordinate) {
+        showInCoordinateFields(mapCoordinate: ChinaCoordinateTransform.displayCoordinate(for: coordinate))
+        shownLocation = (latitudeText, longitudeText, coordinate)
+    }
+
+    func showInCoordinateFields(mapCoordinate: LocationCoordinate) {
+        shownLocation = nil
+        latitudeText = String(format: "%.6f", mapCoordinate.latitude)
+        longitudeText = String(format: "%.6f", mapCoordinate.longitude)
+    }
+
+    var currentMapCoordinate: LocationCoordinate? {
         guard
             let latitude = Double(latitudeText),
             let longitude = Double(longitudeText),
@@ -270,9 +299,12 @@ final class AppViewModel {
         }
     }
 
+    var loadedRouteStartCoordinate: LocationCoordinate? {
+        isRouteBuilderActive ? draftRouteWaypoints.first?.coordinate : loadedRoute?.startCoordinate
+    }
+
     var loadedRouteStartDisplayCoordinate: LocationCoordinate? {
-        let coordinate = isRouteBuilderActive ? draftRouteWaypoints.first?.coordinate : loadedRoute?.startCoordinate
-        return coordinate.map(ChinaCoordinateTransform.displayCoordinate(for:))
+        loadedRouteStartCoordinate.map(ChinaCoordinateTransform.displayCoordinate(for:))
     }
 
     var loadedRouteEndDisplayCoordinate: LocationCoordinate? {
@@ -499,24 +531,33 @@ final class AppViewModel {
         }
     }
 
-    private static func loadSavedLocations(from defaults: UserDefaults) -> [SavedLocation] {
-        guard let data = defaults.data(forKey: AppViewModelPreferences.savedLocations) else {
-            return []
-        }
+    private static func savedLocationStore(in defaults: UserDefaults) -> CoordinateListStore<SavedLocation> {
+        CoordinateListStore(
+            key: AppViewModelPreferences.savedLocations,
+            mapCoordinateKey: AppViewModelPreferences.savedLocationsInMapCoordinates,
+            coordinate: \.coordinate,
+            defaults: defaults
+        )
+    }
 
+    private static func loadSavedLocations(from defaults: UserDefaults) -> [SavedLocation] {
         do {
-            return try JSONDecoder()
-                .decode([SavedLocation].self, from: data)
-                .sorted { $0.createdAt > $1.createdAt }
+            return try savedLocationStore(in: defaults).load().sorted { $0.createdAt > $1.createdAt }
         } catch {
+            TeleportLog.simulation.error(
+                "Failed to load saved locations: \(error.localizedDescription, privacy: .public)")
             return []
         }
     }
 
+    /// Call when the Apple Maps source becomes known, which can change how old saved locations convert.
+    func reloadSavedLocations() {
+        savedLocations = Self.loadSavedLocations(from: defaults)
+    }
+
     func persistSavedLocations() {
         do {
-            let data = try JSONEncoder().encode(savedLocations.sorted { $0.createdAt > $1.createdAt })
-            defaults.set(data, forKey: AppViewModelPreferences.savedLocations)
+            try Self.savedLocationStore(in: defaults).save(savedLocations.sorted { $0.createdAt > $1.createdAt })
         } catch {
             TeleportLog.simulation.error(
                 "Failed to persist saved locations: \(error.localizedDescription, privacy: .public)")

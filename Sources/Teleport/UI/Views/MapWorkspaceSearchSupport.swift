@@ -14,7 +14,8 @@ struct LocationSearchCompletion: Identifiable, Equatable {
 struct LocationSearchHistoryEntry: Identifiable, Equatable, Codable {
     let title: String
     let subtitle: String
-    let coordinate: LocationCoordinate
+    /// In WGS-84.
+    var coordinate: LocationCoordinate
 
     var id: String {
         let latitude = String(format: "%.6f", coordinate.latitude)
@@ -91,7 +92,8 @@ final class StartupLocationModel: NSObject, ObservableObject, CLLocationManagerD
 @MainActor
 final class LocationSearchModel: NSObject, ObservableObject, MKLocalSearchCompleterDelegate {
     private enum Preferences {
-        static let searchHistory = "locationSearchHistory"
+        static let searchHistory = "locationSearchHistoryWGS84"
+        static let searchHistoryInMapCoordinates = "locationSearchHistory"
     }
 
     private static let maxHistoryEntries = 10
@@ -237,32 +239,30 @@ final class LocationSearchModel: NSObject, ObservableObject, MKLocalSearchComple
         }
     }
 
-    private func loadHistory() {
-        guard let data = defaults.data(forKey: Preferences.searchHistory) else {
-            history = []
-            return
-        }
+    private var historyStore: CoordinateListStore<LocationSearchHistoryEntry> {
+        CoordinateListStore(
+            key: Preferences.searchHistory,
+            mapCoordinateKey: Preferences.searchHistoryInMapCoordinates,
+            coordinate: \.coordinate,
+            defaults: defaults
+        )
+    }
 
+    /// Also call when the Apple Maps source becomes known, which can change how old entries convert.
+    func loadHistory() {
         do {
-            history = try JSONDecoder().decode([LocationSearchHistoryEntry].self, from: data)
+            history = try historyStore.load()
         } catch {
             history = []
-            TeleportLog.search.error("Failed to decode search history: \(error.localizedDescription, privacy: .public)")
+            TeleportLog.search.error("Failed to load search history: \(error.localizedDescription, privacy: .public)")
         }
     }
 
     private func saveHistory() {
-        if history.isEmpty {
-            defaults.removeObject(forKey: Preferences.searchHistory)
-            return
-        }
-
         do {
-            let data = try JSONEncoder().encode(history)
-            defaults.set(data, forKey: Preferences.searchHistory)
+            try historyStore.save(history)
         } catch {
-            defaults.removeObject(forKey: Preferences.searchHistory)
-            TeleportLog.search.error("Failed to encode search history: \(error.localizedDescription, privacy: .public)")
+            TeleportLog.search.error("Failed to save search history: \(error.localizedDescription, privacy: .public)")
         }
     }
 }

@@ -145,11 +145,12 @@ fileprivate struct InspectorSimulationStatusRowView: View {
             Spacer(minLength: 8)
 
             if case .simulating(let coordinate) = viewModel.simulationState {
+                let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
                 Button {
-                    copyCoordinates(coordinate.formatted)
+                    copyCoordinates(mapCoordinate.formatted)
                 } label: {
                     HStack(spacing: 6) {
-                        Text(coordinate.formatted)
+                        Text(mapCoordinate.formatted)
                         Image(systemName: "doc.on.doc")
                             .font(.caption2.weight(.bold))
                     }
@@ -330,7 +331,8 @@ extension SimulationRunState {
         switch self {
         case .idle: return .localized(TeleportStrings.stateIdle)
         case .starting: return .localized(TeleportStrings.stateStarting)
-        case .simulating(let coordinate): return .verbatim(coordinate.formatted)
+        case .simulating(let coordinate):
+            return .verbatim(ChinaCoordinateTransform.displayCoordinate(for: coordinate).formatted)
         case .stopping: return .localized(TeleportStrings.stateStopping)
         case .failed: return .localized(TeleportStrings.stateFailed)
         }

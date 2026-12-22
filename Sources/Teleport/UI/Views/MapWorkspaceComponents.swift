@@ -26,7 +26,7 @@ struct MapWorkspaceMapCanvasView: View {
             return nil
         }
 
-        return coordinate
+        return ChinaCoordinateTransform.displayCoordinate(for: coordinate)
     }
 
     private var mapMarkers: [MapMarkerModel] {
@@ -288,9 +288,12 @@ struct MapWorkspaceSearchOverlayView: View {
                                                         .foregroundStyle(.secondary)
                                                 }
 
-                                                Text(entry.coordinate.formatted)
-                                                    .font(.caption2)
-                                                    .foregroundStyle(.tertiary)
+                                                Text(
+                                                    ChinaCoordinateTransform.displayCoordinate(for: entry.coordinate)
+                                                        .formatted
+                                                )
+                                                .font(.caption2)
+                                                .foregroundStyle(.tertiary)
                                             }
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                             .padding(.vertical, 10)
@@ -445,7 +448,7 @@ fileprivate struct SavedLocationRowView: View {
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
 
-                    Text(location.coordinate.formatted)
+                    Text(ChinaCoordinateTransform.displayCoordinate(for: location.coordinate).formatted)
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
 

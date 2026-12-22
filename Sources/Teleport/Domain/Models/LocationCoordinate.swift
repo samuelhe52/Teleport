@@ -69,31 +69,22 @@ enum ChinaCoordinateTransform {
     private static let ee = 0.00669342162296594323
     private static let pi = Double.pi
 
+    /// The coordinate at which Apple Maps draws a WGS-84 location.
     static func displayCoordinate(for simulationCoordinate: LocationCoordinate) -> LocationCoordinate {
-        guard appliesToChinaRegion(simulationCoordinate) else {
+        guard ChinaMapRegion.usesShiftedTiles(at: simulationCoordinate) else {
             return simulationCoordinate
         }
 
         return wgs84ToGCJ02(simulationCoordinate)
     }
 
+    /// The WGS-84 location of a coordinate picked on Apple Maps.
+    ///
+    /// The outlines are in WGS-84, so this tests the converted coordinate. Within about 600 m of a
+    /// border the shifted and unshifted maps overlap and the pick is ambiguous; it is then read as shifted.
     static func simulationCoordinate(fromDisplayed displayedCoordinate: LocationCoordinate) -> LocationCoordinate {
-        guard appliesToChinaRegion(displayedCoordinate) else {
-            return displayedCoordinate
-        }
-
-        return gcj02ToWGS84(displayedCoordinate)
-    }
-
-    private static func appliesToChinaRegion(_ coordinate: LocationCoordinate) -> Bool {
-        let latitude = coordinate.latitude
-        let longitude = coordinate.longitude
-
-        guard (18.0...54.5).contains(latitude), (73.5...135.1).contains(longitude) else {
-            return false
-        }
-
-        return true
+        let converted = gcj02ToWGS84(displayedCoordinate)
+        return ChinaMapRegion.usesShiftedTiles(at: converted) ? converted : displayedCoordinate
     }
 
     private static func wgs84ToGCJ02(_ coordinate: LocationCoordinate) -> LocationCoordinate {
@@ -105,11 +96,15 @@ enum ChinaCoordinateTransform {
     }
 
     private static func gcj02ToWGS84(_ coordinate: LocationCoordinate) -> LocationCoordinate {
-        let transformed = wgs84ToGCJ02(coordinate)
-        return LocationCoordinate(
-            latitude: coordinate.latitude * 2 - transformed.latitude,
-            longitude: coordinate.longitude * 2 - transformed.longitude
-        )
+        // The offset depends on the WGS-84 location, so refine the guess. One pass is up to 3 m off;
+        // after three, converting back gives the same map coordinate.
+        var result = coordinate
+        for _ in 0..<3 {
+            let transformed = wgs84ToGCJ02(result)
+            result.latitude += coordinate.latitude - transformed.latitude
+            result.longitude += coordinate.longitude - transformed.longitude
+        }
+        return result
     }
 
     private static func delta(for coordinate: LocationCoordinate) -> LocationCoordinate {

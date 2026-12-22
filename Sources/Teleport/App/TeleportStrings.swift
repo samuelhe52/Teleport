@@ -78,6 +78,15 @@ enum TeleportStrings {
     static let routeBuilderSave: LocalizedStringResource = "Save"
     static let routeBuilderCancel: LocalizedStringResource = "Cancel"
     static let routeBuilderDiscardEdit: LocalizedStringResource = "Discard Edit"
+    static let mapsSourceTitle: LocalizedStringResource = "Apple Maps Data"
+    static let mapsSourceAutomatic: LocalizedStringResource = "Detect automatically"
+    static let mapsSourceAutomaticChina: LocalizedStringResource = "Detect automatically (detected: China)"
+    static let mapsSourceAutomaticInternational: LocalizedStringResource =
+        "Detect automatically (detected: International)"
+    static let mapsSourceChina: LocalizedStringResource = "China"
+    static let mapsSourceInternational: LocalizedStringResource = "International"
+    static let mapsSourceFootnote: LocalizedStringResource =
+        "Macs in mainland China get a version of Apple Maps that also shifts Hong Kong, Macau and Taiwan to GCJ-02. If simulated locations there are about 500 m off, choose the other version."
     static let routeBuilderDefaultName: LocalizedStringResource = "Waypoint Route"
     static let routeSourceGPX: LocalizedStringResource = "GPX"
     static let routeSourceDrawn: LocalizedStringResource = "Drawn"
@@ -223,8 +232,20 @@ enum TeleportStrings {
         "Simulating \(coordinate) on \(deviceName)."
     }
 
+    static func simulatingCoordinate(
+        _ coordinate: String, sentAs sentCoordinate: String, on deviceName: String
+    ) -> LocalizedStringResource {
+        "Simulating \(coordinate) on \(deviceName). Sent as \(sentCoordinate) (WGS-84)."
+    }
+
     static func movingCoordinate(_ coordinate: String, on deviceName: String) -> LocalizedStringResource {
         "Moving through \(coordinate) on \(deviceName)."
+    }
+
+    static func movingCoordinate(
+        _ coordinate: String, sentAs sentCoordinate: String, on deviceName: String
+    ) -> LocalizedStringResource {
+        "Moving through \(coordinate) on \(deviceName). Sent as \(sentCoordinate) (WGS-84)."
     }
 
     static func loadedRoute(_ name: String, pointCount: Int) -> LocalizedStringResource {

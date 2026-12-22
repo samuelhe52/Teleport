@@ -49,8 +49,7 @@ extension AppViewModel {
             return
         }
 
-        latitudeText = String(format: "%.6f", coordinate.latitude)
-        longitudeText = String(format: "%.6f", coordinate.longitude)
+        showInCoordinateFields(coordinate)
     }
 
     private var currentMovementAnchorCoordinate: LocationCoordinate? {
@@ -58,15 +57,7 @@ extension AppViewModel {
             return coordinate
         }
 
-        guard let latitude = Double(latitudeText),
-            let longitude = Double(longitudeText),
-            (-90.0...90.0).contains(latitude),
-            (-180.0...180.0).contains(longitude)
-        else {
-            return nil
-        }
-
-        return LocationCoordinate(latitude: latitude, longitude: longitude)
+        return currentCoordinate
     }
 
     private func runMovementLoop() async {
@@ -94,7 +85,7 @@ extension AppViewModel {
             if case .simulating = simulationState {
                 // Keep the active simulated location as the movement origin.
             } else {
-                try await applyDisplayedSimulationCoordinate(coordinate, on: device, using: service)
+                try await applySimulationCoordinate(coordinate, on: device, using: service)
             }
 
             var lastStepStartedAt = Date()
@@ -119,7 +110,7 @@ extension AppViewModel {
                     eastMeters: direction.x * stepDistance
                 )
 
-                try await applyDisplayedSimulationCoordinate(
+                try await applySimulationCoordinate(
                     coordinate,
                     on: device,
                     using: service,

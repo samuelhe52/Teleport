@@ -2635,6 +2635,96 @@
           }
         }
       }
+    },
+    "Apple Maps Data" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 地图数据"
+          }
+        }
+      }
+    },
+    "Detect automatically (detected: China)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检测（检测结果：中国版）"
+          }
+        }
+      }
+    },
+    "Detect automatically (detected: International)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检测（检测结果：国际版）"
+          }
+        }
+      }
+    },
+    "Simulating %@ on %@. Sent as %@ (WGS-84)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上模拟 %1$@。实际发送 %3$@（WGS-84）。"
+          }
+        }
+      }
+    },
+    "Moving through %@ on %@. Sent as %@ (WGS-84)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上移动经过 %1$@。实际发送 %3$@（WGS-84）。"
+          }
+        }
+      }
+    },
+    "Detect automatically" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检测"
+          }
+        }
+      }
+    },
+    "China" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中国版"
+          }
+        }
+      }
+    },
+    "International" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "国际版"
+          }
+        }
+      }
+    },
+    "Macs in mainland China get a version of Apple Maps that also shifts Hong Kong, Macau and Taiwan to GCJ-02. If simulated locations there are about 500 m off, choose the other version." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在中国大陆使用的 Mac 会加载中国版 Apple 地图，其中香港、澳门和台湾也采用 GCJ-02 偏移坐标。如果在这些地区模拟的位置偏差约 500 米，请改选另一个版本。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

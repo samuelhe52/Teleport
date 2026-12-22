@@ -167,9 +167,7 @@ extension AppViewModel {
             )
             return
         }
-        guard let latitude = Double(latitudeText),
-            let longitude = Double(longitudeText)
-        else {
+        guard let coordinate = currentCoordinate else {
             let message = UserFacingText.localized(TeleportStrings.enterValidCoordinates)
             simulationState = .failed(message)
             statusMessage = message
@@ -188,18 +186,9 @@ extension AppViewModel {
             return
         }
 
-        let coordinate = LocationCoordinate(latitude: latitude, longitude: longitude)
-        let simulationCoordinate = ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: coordinate)
-        let wasTransformed = simulationCoordinate != coordinate
-
         TeleportLog.simulation.info(
-            "Starting simulation on \(device.logLabel, privacy: .public); displayed coordinate: \(coordinate.formatted, privacy: .private)"
+            "Starting simulation on \(device.logLabel, privacy: .public); map coordinate: \(self.currentMapCoordinate?.formatted ?? "-", privacy: .private), WGS-84: \(coordinate.formatted, privacy: .private)"
         )
-        if wasTransformed {
-            TeleportLog.simulation.debug(
-                "Applied China coordinate transform for \(device.logLabel, privacy: .public); simulation coordinate: \(simulationCoordinate.formatted, privacy: .private)"
-            )
-        }
         do {
             let hasActiveSimulationSession = await service.hasActiveSimulationSession()
             let needsPhysicalDeviceStartup = device.kind.isPhysicalDevice && !hasActiveSimulationSession
@@ -211,7 +200,7 @@ extension AppViewModel {
                 )
             }
 
-            try await applyDisplayedSimulationCoordinate(coordinate, on: device, using: service)
+            try await applySimulationCoordinate(coordinate, on: device, using: service)
         } catch {
             handleSimulationError(error)
         }
@@ -356,27 +345,42 @@ extension AppViewModel {
         case simulation
     }
 
-    func applyDisplayedSimulationCoordinate(
+    func applySimulationCoordinate(
         _ coordinate: LocationCoordinate,
         on device: Device,
         using service: LocationSimulationService,
         moving: Bool = false
     ) async throws {
-        let simulationCoordinate = ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: coordinate)
-
-        try await service.setLocation(simulationCoordinate)
+        try await service.setLocation(coordinate)
         simulationState = .simulating(coordinate)
         showsPythonDependencyGuide = nil
-        statusMessage =
-            moving
-            ? .localized(TeleportStrings.movingCoordinate(coordinate.formatted, on: device.name))
-            : .localized(TeleportStrings.simulatingCoordinate(coordinate.formatted, on: device.name))
+        statusMessage = .localized(simulationStatus(for: coordinate, on: device, moving: moving))
 
         if !moving {
             TeleportLog.simulation.info(
-                "Simulation active on \(device.logLabel, privacy: .public); displayed coordinate: \(coordinate.formatted, privacy: .private)"
+                "Simulation active on \(device.logLabel, privacy: .public); WGS-84: \(coordinate.formatted, privacy: .private)"
             )
         }
+    }
+
+    /// Includes the coordinate sent to the device when it differs from the one on the map.
+    private func simulationStatus(
+        for coordinate: LocationCoordinate,
+        on device: Device,
+        moving: Bool
+    ) -> LocalizedStringResource {
+        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
+        let shown = mapCoordinate.formatted
+        guard mapCoordinate != coordinate else {
+            return moving
+                ? TeleportStrings.movingCoordinate(shown, on: device.name)
+                : TeleportStrings.simulatingCoordinate(shown, on: device.name)
+        }
+
+        let sent = coordinate.formatted
+        return moving
+            ? TeleportStrings.movingCoordinate(shown, sentAs: sent, on: device.name)
+            : TeleportStrings.simulatingCoordinate(shown, sentAs: sent, on: device.name)
     }
 
     func refreshedDeviceForAction(_ device: Device, stateTarget: ActionStateTarget) async -> Device? {

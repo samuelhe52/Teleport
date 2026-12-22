@@ -24,10 +24,9 @@ extension AppViewModel {
             loadedRoute = route
             routePlaybackState = .ready
 
-            if let startCoordinate = loadedRouteStartDisplayCoordinate {
+            if let startCoordinate = loadedRouteStartCoordinate {
                 suppressPickedLocationPin = false
-                latitudeText = String(format: "%.6f", startCoordinate.latitude)
-                longitudeText = String(format: "%.6f", startCoordinate.longitude)
+                showInCoordinateFields(startCoordinate)
             }
 
             statusMessage = .localized(
@@ -216,8 +215,11 @@ extension AppViewModel {
             let totalRouteDistanceMeters = route.totalDistanceMeters
 
             if currentProgress.waypointIndex == 0 || currentProgress.currentCoordinate == nil {
-                let startCoordinate = ChinaCoordinateTransform.displayCoordinate(for: waypoints[0].coordinate)
-                try await applyDisplayedSimulationCoordinate(startCoordinate, on: target.device, using: target.service)
+                try await applySimulationCoordinate(
+                    waypoints[0].coordinate,
+                    on: target.device,
+                    using: target.service
+                )
                 currentProgress = makeRoutePlaybackProgress(for: route, waypointIndex: 0)
                 routePlaybackState = .playing(currentProgress)
             }
@@ -252,9 +254,8 @@ extension AppViewModel {
 
                     try Task.checkCancellation()
 
-                    let displayedCoordinate = ChinaCoordinateTransform.displayCoordinate(for: step.coordinate)
-                    try await applyDisplayedSimulationCoordinate(
-                        displayedCoordinate,
+                    try await applySimulationCoordinate(
+                        step.coordinate,
                         on: target.device,
                         using: target.service,
                         moving: true
@@ -265,7 +266,7 @@ extension AppViewModel {
                     currentProgress = makeRoutePlaybackProgress(
                         for: route,
                         waypointIndex: step.progressWaypointIndex,
-                        displayedCoordinate: displayedCoordinate,
+                        currentCoordinate: step.coordinate,
                         traveledDistanceMeters: step.traveledDistanceMeters,
                         totalDistanceMeters: totalRouteDistanceMeters
                     )
@@ -299,10 +300,8 @@ extension AppViewModel {
 
     private func makeRoutePlaybackProgress(for route: SimulatedRoute, waypointIndex: Int) -> RoutePlaybackProgress {
         let clampedIndex = min(max(waypointIndex, 0), max(route.waypoints.count - 1, 0))
-        let displayedCoordinate =
-            route.waypoints.indices.contains(clampedIndex)
-            ? ChinaCoordinateTransform.displayCoordinate(for: route.waypoints[clampedIndex].coordinate)
-            : nil
+        let currentCoordinate =
+            route.waypoints.indices.contains(clampedIndex) ? route.waypoints[clampedIndex].coordinate : nil
 
         let traveledDistanceMeters: Double
         if clampedIndex > 0 {
@@ -322,7 +321,7 @@ extension AppViewModel {
             routeID: route.id,
             waypointIndex: clampedIndex,
             waypointCount: route.waypoints.count,
-            currentCoordinate: displayedCoordinate,
+            currentCoordinate: currentCoordinate,
             traveledDistanceMeters: traveledDistanceMeters,
             totalDistanceMeters: totalDistanceMeters
         )
@@ -331,7 +330,7 @@ extension AppViewModel {
     private func makeRoutePlaybackProgress(
         for route: SimulatedRoute,
         waypointIndex: Int,
-        displayedCoordinate: LocationCoordinate,
+        currentCoordinate: LocationCoordinate,
         traveledDistanceMeters: Double,
         totalDistanceMeters: Double
     ) -> RoutePlaybackProgress {
@@ -339,7 +338,7 @@ extension AppViewModel {
             routeID: route.id,
             waypointIndex: waypointIndex,
             waypointCount: route.waypoints.count,
-            currentCoordinate: displayedCoordinate,
+            currentCoordinate: currentCoordinate,
             traveledDistanceMeters: traveledDistanceMeters,
             totalDistanceMeters: totalDistanceMeters
         )

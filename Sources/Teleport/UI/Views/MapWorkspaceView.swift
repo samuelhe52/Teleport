@@ -22,11 +22,14 @@ struct MapWorkspaceView: View {
             span: MKCoordinateSpan(latitudeDelta: 0.15, longitudeDelta: 0.15)
         )
     )
+    /// In map coordinates.
     @State private var pickedCoordinate: LocationCoordinate?
+    @AppStorage(AppleMapsSource.detectedKey) private var detectedMapsSource: AppleMapsSource?
+    @AppStorage(AppleMapsSourceSetting.defaultsKey) private var mapsSourceSetting: AppleMapsSourceSetting = .automatic
 
     private enum CoordinateSource {
         case appleMapDisplay
-        case coreLocation
+        case wgs84
     }
 
     var body: some View {
@@ -122,6 +125,12 @@ struct MapWorkspaceView: View {
         .onChange(of: viewModel.longitudeText) { _, _ in
             scheduleManualCoordinateSync()
         }
+        .onChange(of: detectedMapsSource) { _, _ in
+            reloadStoredCoordinates()
+        }
+        .onChange(of: mapsSourceSetting) { _, _ in
+            reloadStoredCoordinates()
+        }
         .task {
             startupLocationModel.requestLocationIfNeeded()
         }
@@ -138,6 +147,11 @@ struct MapWorkspaceView: View {
 
             focusLoadedRoutePreviewIfNeeded()
         }
+    }
+
+    private func reloadStoredCoordinates() {
+        viewModel.reloadSavedLocations()
+        searchModel.loadHistory()
     }
 
     private func selectCompletion(_ completion: LocationSearchCompletion) async {
@@ -157,7 +171,7 @@ struct MapWorkspaceView: View {
         searchModel.recordSelection(
             title: result.name ?? completion.title,
             subtitle: completion.subtitle,
-            coordinate: selectedCoordinate
+            coordinate: ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: selectedCoordinate)
         )
         searchModel.acceptSelection(named: result.name)
         isSearchFieldFocused = false
@@ -166,7 +180,7 @@ struct MapWorkspaceView: View {
     private func selectHistoryEntry(_ entry: LocationSearchHistoryEntry) {
         setPickedLocation(
             entry.coordinate,
-            source: .appleMapDisplay,
+            source: .wgs84,
             recenterMap: true,
             debounceNanoseconds: 0,
             preferredSpan: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
@@ -210,7 +224,7 @@ struct MapWorkspaceView: View {
     }
 
     private var parsedManualCoordinate: LocationCoordinate? {
-        viewModel.currentCoordinate
+        viewModel.currentMapCoordinate
     }
 
     private var shouldShowHistoryOverlay: Bool {
@@ -248,8 +262,12 @@ struct MapWorkspaceView: View {
         pendingCoordinateSyncTask?.cancel()
         viewModel.suppressPickedLocationPin = false
         suppressedManualCoordinateSyncCallbacks = 2
-        viewModel.latitudeText = String(format: "%.6f", displayedCoordinate.latitude)
-        viewModel.longitudeText = String(format: "%.6f", displayedCoordinate.longitude)
+        switch source {
+        case .appleMapDisplay:
+            viewModel.showInCoordinateFields(mapCoordinate: coordinate)
+        case .wgs84:
+            viewModel.showInCoordinateFields(coordinate)
+        }
         syncPickedCoordinate(to: displayedCoordinate, recenterMap: false)
 
         if recenterMap {
@@ -312,7 +330,7 @@ struct MapWorkspaceView: View {
         hasAppliedStartupLocation = true
         setPickedLocation(
             LocationCoordinate(latitude: coordinate.latitude, longitude: coordinate.longitude),
-            source: .coreLocation,
+            source: .wgs84,
             recenterMap: true,
             debounceNanoseconds: 0,
             preferredSpan: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
@@ -323,7 +341,7 @@ struct MapWorkspaceView: View {
         startupLocationModel.requestCurrentLocation()
         setPickedLocation(
             LocationCoordinate(latitude: coordinate.latitude, longitude: coordinate.longitude),
-            source: .coreLocation,
+            source: .wgs84,
             recenterMap: true,
             debounceNanoseconds: 0,
             preferredSpan: MKCoordinateSpan(latitudeDelta: 0.03, longitudeDelta: 0.03)
@@ -334,7 +352,7 @@ struct MapWorkspaceView: View {
         switch source {
         case .appleMapDisplay:
             return coordinate
-        case .coreLocation:
+        case .wgs84:
             return ChinaCoordinateTransform.displayCoordinate(for: coordinate)
         }
     }
