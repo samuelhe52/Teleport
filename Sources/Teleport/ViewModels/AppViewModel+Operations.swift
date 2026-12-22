@@ -354,17 +354,33 @@ extension AppViewModel {
         try await service.setLocation(coordinate)
         simulationState = .simulating(coordinate)
         showsPythonDependencyGuide = nil
-        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
-        statusMessage =
-            moving
-            ? .localized(TeleportStrings.movingCoordinate(mapCoordinate.formatted, on: device.name))
-            : .localized(TeleportStrings.simulatingCoordinate(mapCoordinate.formatted, on: device.name))
+        statusMessage = .localized(simulationStatus(for: coordinate, on: device, moving: moving))
 
         if !moving {
             TeleportLog.simulation.info(
                 "Simulation active on \(device.logLabel, privacy: .public); WGS-84: \(coordinate.formatted, privacy: .private)"
             )
         }
+    }
+
+    /// Includes the coordinate sent to the device when it differs from the one on the map.
+    private func simulationStatus(
+        for coordinate: LocationCoordinate,
+        on device: Device,
+        moving: Bool
+    ) -> LocalizedStringResource {
+        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
+        let shown = mapCoordinate.formatted
+        guard mapCoordinate != coordinate else {
+            return moving
+                ? TeleportStrings.movingCoordinate(shown, on: device.name)
+                : TeleportStrings.simulatingCoordinate(shown, on: device.name)
+        }
+
+        let sent = coordinate.formatted
+        return moving
+            ? TeleportStrings.movingCoordinate(shown, sentAs: sent, on: device.name)
+            : TeleportStrings.simulatingCoordinate(shown, sentAs: sent, on: device.name)
     }
 
     func refreshedDeviceForAction(_ device: Device, stateTarget: ActionStateTarget) async -> Device? {

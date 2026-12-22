@@ -61,11 +61,20 @@ struct TeleportApp: App {
 struct TeleportSettingsView: View {
     @AppStorage(AppleMapsSourceSetting.defaultsKey)
     private var mapsSource: AppleMapsSourceSetting = .automatic
+    @AppStorage(AppleMapsSource.detectedKey) private var detectedMapsSource: AppleMapsSource?
+
+    private var automaticLabel: LocalizedStringResource {
+        switch detectedMapsSource {
+        case .china: TeleportStrings.mapsSourceAutomaticChina
+        case .international: TeleportStrings.mapsSourceAutomaticInternational
+        case nil: TeleportStrings.mapsSourceAutomatic
+        }
+    }
 
     var body: some View {
         Form {
             Picker(selection: $mapsSource) {
-                Text(TeleportStrings.mapsSourceAutomatic)
+                Text(automaticLabel)
                     .tag(AppleMapsSourceSetting.automatic)
                 Text(TeleportStrings.mapsSourceChina)
                     .tag(AppleMapsSourceSetting.china)

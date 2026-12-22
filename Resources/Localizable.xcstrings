@@ -2646,6 +2646,46 @@
         }
       }
     },
+    "Detect automatically (detected: China)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检测（检测结果：中国版）"
+          }
+        }
+      }
+    },
+    "Detect automatically (detected: International)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动检测（检测结果：国际版）"
+          }
+        }
+      }
+    },
+    "Simulating %@ on %@. Sent as %@ (WGS-84)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上模拟 %1$@。实际发送 %3$@（WGS-84）。"
+          }
+        }
+      }
+    },
+    "Moving through %@ on %@. Sent as %@ (WGS-84)." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上移动经过 %1$@。实际发送 %3$@（WGS-84）。"
+          }
+        }
+      }
+    },
     "Detect automatically" : {
       "localizations" : {
         "zh-Hans" : {

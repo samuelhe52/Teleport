@@ -80,6 +80,9 @@ enum TeleportStrings {
     static let routeBuilderDiscardEdit: LocalizedStringResource = "Discard Edit"
     static let mapsSourceTitle: LocalizedStringResource = "Apple Maps Data"
     static let mapsSourceAutomatic: LocalizedStringResource = "Detect automatically"
+    static let mapsSourceAutomaticChina: LocalizedStringResource = "Detect automatically (detected: China)"
+    static let mapsSourceAutomaticInternational: LocalizedStringResource =
+        "Detect automatically (detected: International)"
     static let mapsSourceChina: LocalizedStringResource = "China"
     static let mapsSourceInternational: LocalizedStringResource = "International"
     static let mapsSourceFootnote: LocalizedStringResource =
@@ -229,8 +232,20 @@ enum TeleportStrings {
         "Simulating \(coordinate) on \(deviceName)."
     }
 
+    static func simulatingCoordinate(
+        _ coordinate: String, sentAs sentCoordinate: String, on deviceName: String
+    ) -> LocalizedStringResource {
+        "Simulating \(coordinate) on \(deviceName). Sent as \(sentCoordinate) (WGS-84)."
+    }
+
     static func movingCoordinate(_ coordinate: String, on deviceName: String) -> LocalizedStringResource {
         "Moving through \(coordinate) on \(deviceName)."
+    }
+
+    static func movingCoordinate(
+        _ coordinate: String, sentAs sentCoordinate: String, on deviceName: String
+    ) -> LocalizedStringResource {
+        "Moving through \(coordinate) on \(deviceName). Sent as \(sentCoordinate) (WGS-84)."
     }
 
     static func loadedRoute(_ name: String, pointCount: Int) -> LocalizedStringResource {
