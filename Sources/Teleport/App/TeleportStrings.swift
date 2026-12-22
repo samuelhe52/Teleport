@@ -78,6 +78,11 @@ enum TeleportStrings {
     static let routeBuilderSave: LocalizedStringResource = "Save"
     static let routeBuilderCancel: LocalizedStringResource = "Cancel"
     static let routeBuilderDiscardEdit: LocalizedStringResource = "Discard Edit"
+    static let languageTitle: LocalizedStringResource = "Language"
+    static let languageSystemDefault: LocalizedStringResource = "System Default"
+    static let languageRestartHint: LocalizedStringResource =
+        "Restart Teleport to use the new language. Restarting stops the simulation and disconnects the device."
+    static let languageRestartNow: LocalizedStringResource = "Restart Now"
     static let mapsSourceTitle: LocalizedStringResource = "Apple Maps Data"
     static let mapsSourceAutomatic: LocalizedStringResource = "Detect automatically"
     static let mapsSourceAutomaticChina: LocalizedStringResource = "Detect automatically (detected: China)"

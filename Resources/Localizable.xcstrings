@@ -8,12 +8,24 @@
             "state" : "translated",
             "value" : "%1$@ · iOS %2$@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · iOS %2$@"
+          }
         }
       }
     },
     "%lld" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -34,6 +46,12 @@
             "state" : "translated",
             "value" : "%1$lld / %2$lld"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld / %2$lld"
+          }
         }
       }
     },
@@ -43,6 +61,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 个点"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 個點"
           }
         }
       }
@@ -54,12 +78,24 @@
             "state" : "translated",
             "value" : "在全新 macOS 安装上，`xcrun` 不一定可用。如果 macOS 提示缺少开发者工具，请运行 `xcode-select --install` 安装。如果已安装完整 Xcode 但当前开发者目录不正确，请运行 `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`，然后启动一次 Xcode 以完成设置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在全新 macOS 安裝上，`xcrun` 不一定可用。如果 macOS 提示缺少開發者工具，請執行 `xcode-select --install` 安裝。如果已安裝完整 Xcode 但目前開發者目錄不正確，請執行 `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`，然後啟動一次 Xcode 以完成設定。"
+          }
         }
       }
     },
     "0.10s" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0.10s"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "0.10s"
@@ -74,12 +110,24 @@
             "state" : "translated",
             "value" : "1x"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1x"
+          }
         }
       }
     },
     "2.00s" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2.00s"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "2.00s"
@@ -94,12 +142,24 @@
             "state" : "translated",
             "value" : "32x"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "32x"
+          }
         }
       }
     },
     "Actions" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "操作"
@@ -113,6 +173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存路线前至少添加两个航点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存路線前至少新增兩個航點。"
           }
         }
       }
@@ -130,6 +196,12 @@
             "state" : "translated",
             "value" : "已添加第 %1$lld 个停靠点。建议路线现有 %2$lld 个点。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已新增第 %1$lld 個停靠點。建議路線現有 %2$lld 個點。"
+          }
         }
       }
     },
@@ -139,6 +211,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已添加第 %lld 个航点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已新增第 %lld 個航點。"
           }
         }
       }
@@ -150,6 +228,12 @@
             "state" : "translated",
             "value" : "真机模拟需要管理员授权。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機模擬需要管理員授權。"
+          }
         }
       }
     },
@@ -159,6 +243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 macOS 密码提示出现前，管理员授权已取消。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 macOS 密碼提示出現前，管理員授權已取消。"
           }
         }
       }
@@ -170,6 +260,12 @@
             "state" : "translated",
             "value" : "管理员授权已取消。真机位置模拟未启动。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理員授權已取消。實機位置模擬未啟動。"
+          }
         }
       }
     },
@@ -179,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "管理员密码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理員密碼"
           }
         }
       }
@@ -190,6 +292,12 @@
             "state" : "translated",
             "value" : "无论 GPX 时间戳如何，都按固定时间间隔推进每个航点。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無論 GPX 時間戳記如何，都按固定時間間隔推進每個航點。"
+          }
         }
       }
     },
@@ -199,6 +307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 位置搜索暂时不可用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 位置搜尋暫時無法使用。"
           }
         }
       }
@@ -210,6 +324,12 @@
             "state" : "translated",
             "value" : "授权"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "授權"
+          }
         }
       }
     },
@@ -219,6 +339,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "为真机位置模拟授权。你的密码由 macOS 处理，Teleport 不会存储该密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為實機位置模擬授權。你的密碼由 macOS 處理，Teleport 不會儲存該密碼。"
           }
         }
       }
@@ -230,12 +356,24 @@
             "state" : "translated",
             "value" : "在为真机 iPhone 模拟位置之前，请确认设备和主机已准备就绪。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在為實機 iPhone 模擬位置之前，請確認裝置和主機已準備就緒。"
+          }
         }
       }
     },
     "Cancel" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
@@ -250,6 +388,12 @@
             "state" : "translated",
             "value" : "已取消路线构建。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已取消路線建立。"
+          }
         }
       }
     },
@@ -259,6 +403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "候选位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候選位置"
           }
         }
       }
@@ -270,6 +420,12 @@
             "state" : "translated",
             "value" : "为已保存路线选择一个名称。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為已儲存路線選擇一個名稱。"
+          }
         }
       }
     },
@@ -279,6 +435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "为这个已保存位置命名。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為這個已儲存位置命名。"
           }
         }
       }
@@ -290,12 +452,24 @@
             "state" : "translated",
             "value" : "请从侧边栏选择一个真机设备或模拟器。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請從側邊欄選擇一個實體裝置或模擬器。"
+          }
         }
       }
     },
     "Clear" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "清除"
@@ -310,6 +484,12 @@
             "state" : "translated",
             "value" : "清除路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除路線"
+          }
         }
       }
     },
@@ -319,6 +499,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已清除 %@ 上的模拟位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清除 %@ 上的模擬位置。"
           }
         }
       }
@@ -330,6 +516,12 @@
             "state" : "translated",
             "value" : "已清除已加载路线的预览。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清除已載入路線的預覽。"
+          }
         }
       }
     },
@@ -339,6 +531,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关闭"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
           }
         }
       }
@@ -350,12 +548,24 @@
             "state" : "translated",
             "value" : "命令失败，退出代码为 %d。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指令失敗，結束代碼為 %d。"
+          }
         }
       }
     },
     "Completed" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已完成"
@@ -370,6 +580,12 @@
             "state" : "translated",
             "value" : "已完成路线 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成路線 %@。"
+          }
         }
       }
     },
@@ -379,6 +595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線"
           }
         }
       }
@@ -390,6 +612,12 @@
             "state" : "translated",
             "value" : "使用移动控制轮之前，请先连接设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用移動控制輪之前，請先連線裝置。"
+          }
         }
       }
     },
@@ -399,6 +627,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始路线回放前，请先连接可用设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始路線播放前，請先連線可用裝置。"
           }
         }
       }
@@ -410,6 +644,12 @@
             "state" : "translated",
             "value" : "已连接"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連線"
+          }
         }
       }
     },
@@ -419,6 +659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已连接到 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已連線到 %@。"
           }
         }
       }
@@ -430,6 +676,12 @@
             "state" : "translated",
             "value" : "连接中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線中"
+          }
         }
       }
     },
@@ -439,6 +691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在连接到 %@..."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在連線到 %@..."
           }
         }
       }
@@ -450,6 +708,12 @@
             "state" : "translated",
             "value" : "连接"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線"
+          }
         }
       }
     },
@@ -459,6 +723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
           }
         }
       }
@@ -470,6 +740,12 @@
             "state" : "translated",
             "value" : "按目标速度将路段距离换算为延迟。最适合没有时间数据的规划路线。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按目標速度將路段距離換算為延遲。最適合沒有時間資料的規劃路線。"
+          }
         }
       }
     },
@@ -479,6 +755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已复制"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已複製"
           }
         }
       }
@@ -490,6 +772,12 @@
             "state" : "translated",
             "value" : "已复制 %@ 的坐标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已複製 %@ 的座標。"
+          }
         }
       }
     },
@@ -499,6 +787,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制命令"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製指令"
           }
         }
       }
@@ -510,6 +804,12 @@
             "state" : "translated",
             "value" : "复制坐标"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製座標"
+          }
         }
       }
     },
@@ -519,6 +819,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制安装命令"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製安裝指令"
           }
         }
       }
@@ -530,6 +836,12 @@
             "state" : "translated",
             "value" : "创建路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建立路線"
+          }
         }
       }
     },
@@ -539,6 +851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前位置"
           }
         }
       }
@@ -550,6 +868,12 @@
             "state" : "translated",
             "value" : "当前点"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前點"
+          }
         }
       }
     },
@@ -559,6 +883,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "骑行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "騎自行車"
           }
         }
       }
@@ -570,6 +900,12 @@
             "state" : "translated",
             "value" : "删除"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
+          }
         }
       }
     },
@@ -579,6 +915,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已删除已保存路线 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已刪除已儲存路線 %@。"
           }
         }
       }
@@ -590,6 +932,12 @@
             "state" : "translated",
             "value" : "已删除已保存位置 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已刪除已儲存位置 %@。"
+          }
         }
       }
     },
@@ -599,6 +947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开发者工具"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開發者工具"
           }
         }
       }
@@ -610,6 +964,12 @@
             "state" : "translated",
             "value" : "设备辅助程序 Python：%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置輔助程式 Python：%@"
+          }
         }
       }
     },
@@ -619,6 +979,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "裝置"
           }
         }
       }
@@ -630,6 +996,12 @@
             "state" : "translated",
             "value" : "放弃编辑"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "放棄編輯"
+          }
         }
       }
     },
@@ -639,6 +1011,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "断开连接"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中斷連線"
           }
         }
       }
@@ -650,6 +1028,12 @@
             "state" : "translated",
             "value" : "已断开"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已中斷連線"
+          }
         }
       }
     },
@@ -659,6 +1043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已断开连接并清除模拟位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已中斷連線並清除模擬位置。"
           }
         }
       }
@@ -670,6 +1060,12 @@
             "state" : "translated",
             "value" : "已断开与 %@ 的连接。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已中斷與 %@ 的連線。"
+          }
         }
       }
     },
@@ -679,6 +1075,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "断开中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在中斷連線"
           }
         }
       }
@@ -690,6 +1092,12 @@
             "state" : "translated",
             "value" : "发现中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偵測中"
+          }
         }
       }
     },
@@ -699,6 +1107,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "发现"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "偵測"
           }
         }
       }
@@ -710,6 +1124,12 @@
             "state" : "translated",
             "value" : "距离"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離"
+          }
         }
       }
     },
@@ -719,6 +1139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "不再显示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不再顯示"
           }
         }
       }
@@ -730,6 +1156,12 @@
             "state" : "translated",
             "value" : "拖动控制轮以移动模拟点。推得越远，移动速度越快，最高可达设定速度。松开即可停止。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拖曳控制輪以移動模擬點。推得越遠，移動速度越快，最高可達設定速度。放開即可停止。"
+          }
         }
       }
     },
@@ -739,6 +1171,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "绘制"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繪製"
           }
         }
       }
@@ -750,6 +1188,12 @@
             "state" : "translated",
             "value" : "驾车"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開車"
+          }
         }
       }
     },
@@ -759,6 +1203,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "编辑"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯"
           }
         }
       }
@@ -770,6 +1220,12 @@
             "state" : "translated",
             "value" : "仅用户创建的路线可编辑。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅使用者建立的路線可編輯。"
+          }
         }
       }
     },
@@ -779,6 +1235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在编辑已保存路线 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在編輯已儲存路線 %@。"
           }
         }
       }
@@ -790,6 +1252,12 @@
             "state" : "translated",
             "value" : "请在 iPhone 的“设置 > 隐私与安全性 > 开发者模式”中启用开发者模式。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在 iPhone 的「設定 > 隱私權與安全性 > 開發者模式」中啟用開發者模式。"
+          }
         }
       }
     },
@@ -799,6 +1267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "为这条已保存路线输入新名称。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為這條已儲存路線輸入新名稱。"
           }
         }
       }
@@ -810,6 +1284,12 @@
             "state" : "translated",
             "value" : "为这个已保存位置输入新名称。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為這個已儲存位置輸入新名稱。"
+          }
         }
       }
     },
@@ -819,6 +1299,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始移动前请输入有效坐标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始移動前請輸入有效座標。"
           }
         }
       }
@@ -830,6 +1316,12 @@
             "state" : "translated",
             "value" : "请输入有效坐标。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入有效座標。"
+          }
         }
       }
     },
@@ -839,6 +1331,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出 GPX"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出 GPX"
           }
         }
       }
@@ -850,6 +1348,12 @@
             "state" : "translated",
             "value" : "已将 %@ 导出为 GPX。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已將 %@ 匯出為 GPX。"
+          }
         }
       }
     },
@@ -859,6 +1363,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗"
           }
         }
       }
@@ -870,6 +1380,12 @@
             "state" : "translated",
             "value" : "无法清除真机的模拟位置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法清除實機的模擬位置。"
+          }
         }
       }
     },
@@ -879,6 +1395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导出 GPX 失败：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯出 GPX 失敗：%@"
           }
         }
       }
@@ -890,6 +1412,12 @@
             "state" : "translated",
             "value" : "获取导航路线失败：%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取得導航路線失敗：%@"
+          }
         }
       }
     },
@@ -899,6 +1427,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入 GPX 失败：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入 GPX 失敗：%@"
           }
         }
       }
@@ -910,6 +1444,12 @@
             "state" : "translated",
             "value" : "无法启动 %1$@：%2$@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法啟動 %1$@：%2$@"
+          }
         }
       }
     },
@@ -919,6 +1459,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法启动真机辅助程序：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法啟動實機輔助程式：%@"
           }
         }
       }
@@ -930,6 +1476,12 @@
             "state" : "translated",
             "value" : "正在查找所选停靠点之间的导航路线。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在查詢所選停靠點之間的導航路線。"
+          }
         }
       }
     },
@@ -940,12 +1492,24 @@
             "state" : "translated",
             "value" : "修复命令"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "修復指令"
+          }
         }
       }
     },
     "Fixed" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "固定"
@@ -960,6 +1524,12 @@
             "state" : "translated",
             "value" : "固定间隔"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固定間隔"
+          }
         }
       }
     },
@@ -969,6 +1539,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要通过 Wi‑Fi 发现设备，请先通过 USB 连接一次并接受配对，然后保持 iPhone 解锁并连接到同一局域网。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要透過 Wi‑Fi 偵測裝置，請先透過 USB 連線一次並接受配對，然後保持 iPhone 解鎖並連線到同一區域網路。"
           }
         }
       }
@@ -980,12 +1556,24 @@
             "state" : "translated",
             "value" : "已找到 %lld 台设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已找到 %lld 台裝置。"
+          }
         }
       }
     },
     "GPX" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "GPX"
@@ -1000,6 +1588,12 @@
             "state" : "translated",
             "value" : "高速"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高速"
+          }
         }
       }
     },
@@ -1009,6 +1603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "空闲"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閒置"
           }
         }
       }
@@ -1020,6 +1620,12 @@
             "state" : "translated",
             "value" : "导入 GPX 路线，或通过在地图上添加航点来创建路线。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入 GPX 路線，或透過在地圖上新增航點來建立路線。"
+          }
         }
       }
     },
@@ -1029,6 +1635,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导入 GPX"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入 GPX"
           }
         }
       }
@@ -1041,6 +1653,12 @@
             "state" : "translated",
             "value" : "安装命令"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝指令"
+          }
         }
       }
     },
@@ -1050,6 +1668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安装或升级命令"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝或升級指令"
           }
         }
       }
@@ -1061,6 +1685,12 @@
             "state" : "translated",
             "value" : "安装或升级 pymobiledevice3"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝或升級 pymobiledevice3"
+          }
         }
       }
     },
@@ -1071,6 +1701,12 @@
             "state" : "translated",
             "value" : "请为设备辅助程序使用的同一个 Python 解释器安装或升级到 pymobiledevice3 5.0 或更高版本。下面的命令应以你当前的 macOS 普通用户身份运行。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請為裝置輔助程式使用的同一個 Python 直譯器安裝或升級到 pymobiledevice3 5.0 或更高版本。下面的指令應以你目前的 macOS 一般使用者身分執行。"
+          }
         }
       }
     },
@@ -1080,6 +1716,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请为所选 Python 解释器安装或升级 pymobiledevice3，以继续进行真机位置模拟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請為所選 Python 直譯器安裝或升級 pymobiledevice3，以繼續進行實機位置模擬。"
           }
         }
       }
@@ -1092,6 +1734,12 @@
             "state" : "translated",
             "value" : "安装 pymobiledevice3"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝 pymobiledevice3"
+          }
         }
       }
     },
@@ -1102,6 +1750,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请为所选 Python 解释器安装 pymobiledevice3，以继续进行真机位置模拟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請為所選 Python 直譯器安裝 pymobiledevice3，以繼續進行實機位置模擬。"
           }
         }
       }
@@ -1114,6 +1768,12 @@
             "state" : "translated",
             "value" : "请将 pymobiledevice3 安装到设备辅助程序所使用的同一个 Python 解释器中。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請將 pymobiledevice3 安裝到裝置輔助程式所使用的同一個 Python 直譯器中。"
+          }
         }
       }
     },
@@ -1123,6 +1783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请在这台 Mac 上安装 Python 3，以便 shell 可以解析到 `python3`。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在這台 Mac 上安裝 Python 3，以便 shell 可以解析到 `python3`。"
           }
         }
       }
@@ -1134,6 +1800,12 @@
             "state" : "translated",
             "value" : "请安装 Xcode 并启动一次，以便 Apple 的开发者工具完成设置，并让 `xcrun` 可以访问真机和模拟器工具。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請安裝 Xcode 並啟動一次，以便 Apple 的開發者工具完成設定，並讓 `xcrun` 可以存取實機和模擬器工具。"
+          }
         }
       }
     },
@@ -1143,6 +1815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安装的 pymobiledevice3：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安裝的 pymobiledevice3：%@"
           }
         }
       }
@@ -1154,12 +1832,24 @@
             "state" : "translated",
             "value" : "已安装版本"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安裝版本"
+          }
         }
       }
     },
     "Latest Leg" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新路段"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "最新路段"
@@ -1174,6 +1864,12 @@
             "state" : "translated",
             "value" : "纬度"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "緯度"
+          }
         }
       }
     },
@@ -1184,6 +1880,12 @@
             "state" : "translated",
             "value" : "加载"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "載入"
+          }
         }
       }
     },
@@ -1193,6 +1895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始回放前请先加载路线。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始播放前請先載入路線。"
           }
         }
       }
@@ -1210,6 +1918,12 @@
             "state" : "translated",
             "value" : "已加载路线 %1$@，共 %2$lld 个点。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入路線 %1$@，共 %2$lld 個點。"
+          }
         }
       }
     },
@@ -1219,6 +1933,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已加载已保存路线 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入已儲存路線 %@。"
           }
         }
       }
@@ -1230,6 +1950,12 @@
             "state" : "translated",
             "value" : "已加载已保存位置 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入已儲存位置 %@。"
+          }
         }
       }
     },
@@ -1239,6 +1965,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "经度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經度"
           }
         }
       }
@@ -1250,6 +1982,12 @@
             "state" : "translated",
             "value" : "当真机隧道启动时，macOS 会在单独的系统对话框中请求你的管理员密码。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機通道啟動時，macOS 會在另一個系統對話框中要求你輸入管理員密碼。"
+          }
         }
       }
     },
@@ -1259,6 +1997,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "手动坐标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手動座標"
           }
         }
       }
@@ -1270,6 +2014,12 @@
             "state" : "translated",
             "value" : "最低支持的 pymobiledevice3：%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最低支援的 pymobiledevice3：%@"
+          }
         }
       }
     },
@@ -1279,6 +2029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最低支持版本"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最低支援版本"
           }
         }
       }
@@ -1291,6 +2047,12 @@
             "state" : "translated",
             "value" : "缺少 Python 依赖"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缺少 Python 相依套件"
+          }
         }
       }
     },
@@ -1301,6 +2063,12 @@
             "state" : "translated",
             "value" : "移动"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動"
+          }
         }
       }
     },
@@ -1310,6 +2078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移动中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動中"
           }
         }
       }
@@ -1327,6 +2101,12 @@
             "state" : "translated",
             "value" : "正在 %2$@ 上移动经过 %1$@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上移動經過 %1$@。"
+          }
         }
       }
     },
@@ -1336,6 +2116,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "导航"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "導航"
           }
         }
       }
@@ -1347,6 +2133,12 @@
             "state" : "translated",
             "value" : "导航模式会向 Apple 地图请求每两个已点按停靠点之间的推荐道路路线。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "導航模式會向 Apple 地圖查詢每兩個已點按停靠點之間的建議道路路線。"
+          }
         }
       }
     },
@@ -1357,12 +2149,24 @@
             "state" : "translated",
             "value" : "还没有已保存位置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無已儲存的位置。"
+          }
         }
       }
     },
     "New Location" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新位置"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "新位置"
@@ -1377,6 +2181,12 @@
             "state" : "translated",
             "value" : "未选择设备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未選擇裝置"
+          }
         }
       }
     },
@@ -1386,6 +2196,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未找到设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到裝置。"
           }
         }
       }
@@ -1397,6 +2213,12 @@
             "state" : "translated",
             "value" : "该地点未返回地图结果。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個地點未傳回地圖結果。"
+          }
         }
       }
     },
@@ -1406,6 +2228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有适用于 %@ 的服务。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有適用於 %@ 的服務。"
           }
         }
       }
@@ -1417,6 +2245,12 @@
             "state" : "translated",
             "value" : "仅最新路段显示备选路线，以保持构建器简洁。若要修改较早的路段，请使用撤销。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "僅最新路段顯示替代路線，以保持建立工具簡潔。若要修改較早的路段，請使用復原。"
+          }
         }
       }
     },
@@ -1426,6 +2260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "路径样式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路徑樣式"
           }
         }
       }
@@ -1437,6 +2277,12 @@
             "state" : "translated",
             "value" : "暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
+          }
         }
       }
     },
@@ -1446,6 +2292,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暫停"
           }
         }
       }
@@ -1457,6 +2309,12 @@
             "state" : "translated",
             "value" : "已暂停路线 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暫停路線 %@。"
+          }
         }
       }
     },
@@ -1466,6 +2324,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "真机设备设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實體裝置設定"
           }
         }
       }
@@ -1477,6 +2341,12 @@
             "state" : "translated",
             "value" : "真机设备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實體裝置"
+          }
         }
       }
     },
@@ -1487,6 +2357,12 @@
             "state" : "translated",
             "value" : "真机位置模拟在报告就绪前已退出。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機位置模擬在回報就緒前已結束。"
+          }
         }
       }
     },
@@ -1496,6 +2372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "真机模拟要求在为辅助程序选定的那个 Python 解释器中安装 pymobiledevice3 5.0 或更高版本。请以你当前的 macOS 普通用户身份运行修复命令，这样 Teleport 才能在获得管理员授权后复用该包路径。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機模擬要求在為輔助程式選定的那個 Python 直譯器中安裝 pymobiledevice3 5.0 或更高版本。請以你目前的 macOS 一般使用者身分執行修復指令，這樣 Teleport 才能在取得管理員授權後重複使用該套件路徑。"
           }
         }
       }
@@ -1508,6 +2390,12 @@
             "state" : "translated",
             "value" : "真机位置模拟需要在辅助程序所选的确切 Python 解释器中安装 pymobiledevice3。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機位置模擬需要在輔助程式所選的確切 Python 直譯器中安裝 pymobiledevice3。"
+          }
         }
       }
     },
@@ -1518,12 +2406,24 @@
             "state" : "translated",
             "value" : "真机模拟需要 pymobiledevice3 %@ 或更高版本。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機模擬需要 pymobiledevice3 %@ 或更高版本。"
+          }
         }
       }
     },
     "Play" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放"
@@ -1538,12 +2438,24 @@
             "state" : "translated",
             "value" : "回放"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放"
+          }
         }
       }
     },
     "Playing" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放中"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "播放中"
@@ -1564,6 +2476,12 @@
             "state" : "translated",
             "value" : "正在播放路线 %1$@ · 第 %2$lld / %3$lld 个点。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在播放路線 %1$@ · 第 %2$lld / %3$lld 個點。"
+          }
         }
       }
     },
@@ -1574,6 +2492,12 @@
             "state" : "translated",
             "value" : "点"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點"
+          }
         }
       }
     },
@@ -1583,6 +2507,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進度"
           }
         }
       }
@@ -1595,6 +2525,12 @@
             "state" : "translated",
             "value" : "用于真机位置模拟的 Python 可执行文件缺少 pymobiledevice3。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於實機位置模擬的 Python 執行檔缺少 pymobiledevice3。"
+          }
         }
       }
     },
@@ -1604,6 +2540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用于真机模拟的那个 Python 可执行文件尚未安装 pymobiledevice3。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用於實機模擬的那個 Python 執行檔尚未安裝 pymobiledevice3。"
           }
         }
       }
@@ -1615,6 +2557,12 @@
             "state" : "translated",
             "value" : "Python 依赖问题"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Python 相依套件問題"
+          }
         }
       }
     },
@@ -1624,6 +2572,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "当前无法从你的 shell 解析到 python3。请先安装 Python 3，然后刷新设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前無法從你的 shell 解析到 python3。請先安裝 Python 3，然後重新整理裝置。"
           }
         }
       }
@@ -1635,6 +2589,12 @@
             "state" : "translated",
             "value" : "就绪"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就緒"
+          }
         }
       }
     },
@@ -1644,6 +2604,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "准备好发现模拟器和真机设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備偵測模擬器和實體裝置。"
           }
         }
       }
@@ -1655,6 +2621,12 @@
             "state" : "translated",
             "value" : "最近搜索"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近搜尋"
+          }
         }
       }
     },
@@ -1664,6 +2636,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "记录"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記錄"
           }
         }
       }
@@ -1675,6 +2653,12 @@
             "state" : "translated",
             "value" : "记录时长"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記錄時間長度"
+          }
         }
       }
     },
@@ -1684,6 +2668,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刷新设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新整理裝置"
           }
         }
       }
@@ -1695,6 +2685,12 @@
             "state" : "translated",
             "value" : "从最近搜索中移除"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從最近搜尋中移除"
+          }
         }
       }
     },
@@ -1704,6 +2700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重命名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名"
           }
         }
       }
@@ -1715,6 +2717,12 @@
             "state" : "translated",
             "value" : "重命名已保存路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名已儲存路線"
+          }
         }
       }
     },
@@ -1724,6 +2732,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重命名已保存位置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名已儲存位置"
           }
         }
       }
@@ -1735,6 +2749,12 @@
             "state" : "translated",
             "value" : "已将已保存路线重命名为 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已將已儲存路線重新命名為 %@。"
+          }
         }
       }
     },
@@ -1745,12 +2765,24 @@
             "state" : "translated",
             "value" : "已将已保存位置重命名为 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已將已儲存位置重新命名為 %@。"
+          }
         }
       }
     },
     "Replay" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重播"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "重播"
@@ -1765,6 +2797,12 @@
             "state" : "translated",
             "value" : "回放速度"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放速度"
+          }
         }
       }
     },
@@ -1775,12 +2813,24 @@
             "state" : "translated",
             "value" : "回放时长"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放時間長度"
+          }
         }
       }
     },
     "Resolved Python" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解析的 Python"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已解析的 Python"
@@ -1795,6 +2845,12 @@
             "state" : "translated",
             "value" : "已解析的 Python：%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解析的 Python：%@"
+          }
         }
       }
     },
@@ -1804,6 +2860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "python3 已解析为 %@，但该文件不可执行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "python3 已解析為 %@，但該檔案不可執行。"
           }
         }
       }
@@ -1815,6 +2877,12 @@
             "state" : "translated",
             "value" : "继续"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
         }
       }
     },
@@ -1824,6 +2892,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请先查看管理员授权说明，再继续进行真机位置模拟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先檢視管理員授權說明，再繼續進行實機位置模擬。"
           }
         }
       }
@@ -1835,6 +2909,12 @@
             "state" : "translated",
             "value" : "路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線"
+          }
         }
       }
     },
@@ -1844,6 +2924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "路线构建器已启用。点按地图以添加航点。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線建立工具已啟用。點按地圖以新增航點。"
           }
         }
       }
@@ -1855,6 +2941,12 @@
             "state" : "translated",
             "value" : "路线构建器现有 %lld 个航点。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線建立工具現有 %lld 個航點。"
+          }
         }
       }
     },
@@ -1864,6 +2956,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "路线终点"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線終點"
           }
         }
       }
@@ -1875,6 +2973,12 @@
             "state" : "translated",
             "value" : "路线起点"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線起點"
+          }
         }
       }
     },
@@ -1885,6 +2989,12 @@
             "state" : "translated",
             "value" : "如有需要，请以你当前的 macOS 普通用户身份在终端中运行该命令，然后继续。你可以直接从此面板复制该命令。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如有需要，請以你目前的 macOS 一般使用者身分在終端機中執行該指令，然後繼續。你可以直接從此面板複製該指令。"
+          }
         }
       }
     },
@@ -1894,6 +3004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请以你当前的 macOS 普通用户身份在终端中运行该命令，然后返回此处重试真机位置操作。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請以你目前的 macOS 一般使用者身分在終端機中執行該指令，然後回到這裡重試實機位置操作。"
           }
         }
       }
@@ -1906,6 +3022,12 @@
             "state" : "translated",
             "value" : "请在终端中运行该命令，然后返回这里重试真机位置操作。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在終端機中執行該指令，然後回到這裡重試實機位置操作。"
+          }
         }
       }
     },
@@ -1917,6 +3039,12 @@
             "state" : "translated",
             "value" : "如有需要，请先在终端中运行安装命令，然后继续。你可以直接从此面板复制该命令。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如有需要，請先在終端機中執行安裝指令，然後繼續。你可以直接從此面板複製該指令。"
+          }
         }
       }
     },
@@ -1926,6 +3054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "运行：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "執行：%@"
           }
         }
       }
@@ -1937,6 +3071,12 @@
             "state" : "translated",
             "value" : "保存"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
+          }
         }
       }
     },
@@ -1946,6 +3086,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "另存为新路线"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另存為新路線"
           }
         }
       }
@@ -1957,6 +3103,12 @@
             "state" : "translated",
             "value" : "保存在应用中"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存在 App 中"
+          }
         }
       }
     },
@@ -1966,6 +3118,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在应用中保存路线"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 App 中儲存路線"
           }
         }
       }
@@ -1977,6 +3135,12 @@
             "state" : "translated",
             "value" : "保存位置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存位置"
+          }
         }
       }
     },
@@ -1986,6 +3150,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已将 %@ 保存为新路线。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已將 %@ 儲存為新路線。"
           }
         }
       }
@@ -1997,6 +3167,12 @@
             "state" : "translated",
             "value" : "已将 %@ 保存在应用中。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已將 %@ 儲存在 App 中。"
+          }
         }
       }
     },
@@ -2006,6 +3182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存位置 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存位置 %@。"
           }
         }
       }
@@ -2017,6 +3199,12 @@
             "state" : "translated",
             "value" : "已保存位置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存位置"
+          }
         }
       }
     },
@@ -2026,6 +3214,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已保存路线"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存路線"
           }
         }
       }
@@ -2037,6 +3231,12 @@
             "state" : "translated",
             "value" : "正在扫描模拟器和真机设备..."
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在掃描模擬器和實體裝置..."
+          }
         }
       }
     },
@@ -2046,6 +3246,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索地点或地址"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋地點或地址"
           }
         }
       }
@@ -2057,6 +3263,12 @@
             "state" : "translated",
             "value" : "请先选择一个设备。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先選擇一個裝置。"
+          }
         }
       }
     },
@@ -2066,6 +3278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请选择一个设备以开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇一個裝置以開始"
           }
         }
       }
@@ -2077,6 +3295,12 @@
             "state" : "translated",
             "value" : "请选择一个真机设备以解析辅助程序所用的 Python 解释器。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇一個實體裝置以解析輔助程式所用的 Python 直譯器。"
+          }
         }
       }
     },
@@ -2086,6 +3310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选定地点"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所選地點"
           }
         }
       }
@@ -2103,6 +3333,12 @@
             "state" : "translated",
             "value" : "已为最新路段选择第 %1$lld 个路线选项，共 %2$lld 个。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已為最新路段選擇第 %1$lld 個路線選項，共 %2$lld 個。"
+          }
         }
       }
     },
@@ -2112,6 +3348,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "会话"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作階段"
           }
         }
       }
@@ -2123,6 +3365,12 @@
             "state" : "translated",
             "value" : "会话日志"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工作階段記錄"
+          }
         }
       }
     },
@@ -2132,6 +3380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "全部显示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部顯示"
           }
         }
       }
@@ -2143,6 +3397,12 @@
             "state" : "translated",
             "value" : "收起"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收合"
+          }
         }
       }
     },
@@ -2152,6 +3412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模拟"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬"
           }
         }
       }
@@ -2163,6 +3429,12 @@
             "state" : "translated",
             "value" : "模拟位置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬位置"
+          }
         }
       }
     },
@@ -2172,6 +3444,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在 %2$@ 上模拟 %1$@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上模擬 %1$@。"
           }
         }
       }
@@ -2183,6 +3461,12 @@
             "state" : "translated",
             "value" : "模拟"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬"
+          }
         }
       }
     },
@@ -2192,6 +3476,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "模拟器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬器"
           }
         }
       }
@@ -2203,6 +3493,12 @@
             "state" : "translated",
             "value" : "模拟器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模擬器"
+          }
         }
       }
     },
@@ -2213,12 +3509,24 @@
             "state" : "translated",
             "value" : "来源"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "來源"
+          }
         }
       }
     },
     "Speed" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速度"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "速度"
@@ -2233,6 +3541,12 @@
             "state" : "translated",
             "value" : "使用移动控制轮之前，请先在真机设备上启动模拟。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用移動控制輪之前，請先在實體裝置上啟動模擬。"
+          }
         }
       }
     },
@@ -2242,6 +3556,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "启动中"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動中"
           }
         }
       }
@@ -2253,6 +3573,12 @@
             "state" : "translated",
             "value" : "正在启动真机位置模拟。Teleport 需要一点时间来连接设备并准备辅助程序。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在啟動實機位置模擬。Teleport 需要一點時間來連線裝置並準備輔助程式。"
+          }
         }
       }
     },
@@ -2262,6 +3588,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在启动真机模拟"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在啟動實機模擬"
           }
         }
       }
@@ -2273,12 +3605,24 @@
             "state" : "translated",
             "value" : "状态"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狀態"
+          }
         }
       }
     },
     "Stop" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止"
@@ -2293,12 +3637,24 @@
             "state" : "translated",
             "value" : "已停止路线 %@。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已停止路線 %@。"
+          }
         }
       }
     },
     "Stopping" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止中"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "停止中"
@@ -2313,6 +3669,12 @@
             "state" : "translated",
             "value" : "停靠点"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停靠點"
+          }
         }
       }
     },
@@ -2322,6 +3684,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "直线"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "直線"
           }
         }
       }
@@ -2333,6 +3701,12 @@
             "state" : "translated",
             "value" : "点按地图以添加航点。随后可按固定间隔或行进速度回放路线。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點按地圖以新增航點。隨後可按固定間隔或行進速度播放路線。"
+          }
         }
       }
     },
@@ -2342,6 +3716,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按地图以向这条已保存路线追加航点。选择“更新已保存路线”以覆盖，或选择“另存为新路线”以创建分支。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點按地圖以向這條已儲存路線加入航點。選擇「更新已儲存路線」以覆寫，或選擇「另存為新路線」以建立分支。"
           }
         }
       }
@@ -2353,6 +3733,12 @@
             "state" : "translated",
             "value" : "Teleport 正在连接设备并准备辅助程序。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleport 正在連線裝置並準備輔助程式。"
+          }
         }
       }
     },
@@ -2362,6 +3748,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teleport 需要管理员权限才能进行真机位置模拟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleport 需要管理員權限才能進行實機位置模擬。"
           }
         }
       }
@@ -2373,6 +3765,12 @@
             "state" : "translated",
             "value" : "管理员密码不正确。请检查密码后重试。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "管理員密碼不正確。請檢查密碼後重試。"
+          }
         }
       }
     },
@@ -2382,6 +3780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安装的 pymobiledevice3 版本过旧，无法用于真机模拟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安裝的 pymobiledevice3 版本過舊，無法用於實機模擬。"
           }
         }
       }
@@ -2393,6 +3797,12 @@
             "state" : "translated",
             "value" : "已加载的路线至少需要两个点才能回放。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已載入的路線至少需要兩個點才能播放。"
+          }
         }
       }
     },
@@ -2402,6 +3812,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移动控制轮适用于已连接的模拟器，以及已启动模拟后的真机设备。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移動控制輪適用於已連線的模擬器，以及已啟動模擬後的實體裝置。"
           }
         }
       }
@@ -2413,6 +3829,12 @@
             "state" : "translated",
             "value" : "真机辅助程序报告了无效的启动状态。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實機輔助程式回報了無效的啟動狀態。"
+          }
         }
       }
     },
@@ -2422,6 +3844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "路线构建器为空。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "路線建立工具中還沒有航點。"
           }
         }
       }
@@ -2433,6 +3861,12 @@
             "state" : "translated",
             "value" : "所选真机设备当前不可达。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所選實體裝置目前無法連線。"
+          }
         }
       }
     },
@@ -2442,6 +3876,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "然后重试真机位置操作。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "然後重試實機位置操作。"
           }
         }
       }
@@ -2453,6 +3893,12 @@
             "state" : "translated",
             "value" : "等待真机辅助程序启动位置模拟超时。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待實機輔助程式啟動位置模擬逾時。"
+          }
         }
       }
     },
@@ -2462,6 +3908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "时序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時間設定"
           }
         }
       }
@@ -2473,6 +3925,12 @@
             "state" : "translated",
             "value" : "出行方式"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交通方式"
+          }
         }
       }
     },
@@ -2482,6 +3940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "行进速度"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行進速度"
           }
         }
       }
@@ -2493,6 +3957,12 @@
             "state" : "translated",
             "value" : "当前无法从 Apple 地图加载该位置。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前無法從 Apple 地圖載入該位置。"
+          }
         }
       }
     },
@@ -2502,6 +3972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法从 %@ 解析 python3。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法從 %@ 解析 python3。"
           }
         }
       }
@@ -2513,6 +3989,12 @@
             "state" : "translated",
             "value" : "撤销"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復原"
+          }
         }
       }
     },
@@ -2522,6 +4004,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "更新间隔"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新間隔"
           }
         }
       }
@@ -2533,6 +4021,12 @@
             "state" : "translated",
             "value" : "更新已保存路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新已儲存路線"
+          }
         }
       }
     },
@@ -2542,6 +4036,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已更新已保存路线 %@。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已更新已儲存路線 %@。"
           }
         }
       }
@@ -2553,6 +4053,12 @@
             "state" : "translated",
             "value" : "USB · 不可用"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB · 無法使用"
+          }
         }
       }
     },
@@ -2562,6 +4068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "USB 设备"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB 裝置"
           }
         }
       }
@@ -2573,6 +4085,12 @@
             "state" : "translated",
             "value" : "如果 GPX 提供了时间信息则优先使用，但会压缩较长停顿以便实际回放。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果 GPX 提供了時間資訊則優先使用，但會壓縮較長停頓以便實際播放。"
+          }
         }
       }
     },
@@ -2583,12 +4101,24 @@
             "state" : "translated",
             "value" : "请等待当前导航路段加载完成。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請等待目前導航路段載入完成。"
+          }
         }
       }
     },
     "Walking" : {
       "localizations" : {
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "步行"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "步行"
@@ -2603,6 +4133,12 @@
             "state" : "translated",
             "value" : "航点路线"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "航點路線"
+          }
         }
       }
     },
@@ -2612,6 +4148,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wi‑Fi · 不可用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi‑Fi · 無法使用"
           }
         }
       }
@@ -2623,6 +4165,12 @@
             "state" : "translated",
             "value" : "Wi‑Fi 设备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi‑Fi 裝置"
+          }
         }
       }
     },
@@ -2632,6 +4180,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的密码将在单独的 macOS 对话框中请求。Teleport 不会存储、显示或重复使用该密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 會在另一個對話框中要求你輸入密碼。Teleport 不會儲存、顯示或重複使用該密碼。"
           }
         }
       }
@@ -2643,6 +4197,12 @@
             "state" : "translated",
             "value" : "Apple 地图数据"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 地圖資料"
+          }
         }
       }
     },
@@ -2652,6 +4212,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自动检测（检测结果：中国版）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動偵測（偵測結果：中國版）"
           }
         }
       }
@@ -2663,6 +4229,12 @@
             "state" : "translated",
             "value" : "自动检测（检测结果：国际版）"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動偵測（偵測結果：國際版）"
+          }
         }
       }
     },
@@ -2672,6 +4244,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在 %2$@ 上模拟 %1$@。实际发送 %3$@（WGS-84）。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上模擬 %1$@。實際送出 %3$@（WGS-84）。"
           }
         }
       }
@@ -2683,6 +4261,12 @@
             "state" : "translated",
             "value" : "正在 %2$@ 上移动经过 %1$@。实际发送 %3$@（WGS-84）。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 %2$@ 上移動經過 %1$@。實際送出 %3$@（WGS-84）。"
+          }
         }
       }
     },
@@ -2692,6 +4276,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "自动检测"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動偵測"
           }
         }
       }
@@ -2703,6 +4293,12 @@
             "state" : "translated",
             "value" : "中国版"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中國版"
+          }
         }
       }
     },
@@ -2713,6 +4309,12 @@
             "state" : "translated",
             "value" : "国际版"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "國際版"
+          }
         }
       }
     },
@@ -2722,6 +4324,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在中国大陆使用的 Mac 会加载中国版 Apple 地图，其中香港、澳门和台湾也采用 GCJ-02 偏移坐标。如果在这些地区模拟的位置偏差约 500 米，请改选另一个版本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在中國大陸使用的 Mac 會載入中國版 Apple 地圖，其中香港、澳門和台灣也會套用 GCJ-02 偏移座標。如果在這些地區模擬的位置偏差約 500 公尺，請改選另一個版本。"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "语言"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言"
+          }
+        }
+      }
+    },
+    "System Default" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟随系统"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟隨系統"
+          }
+        }
+      }
+    },
+    "Restart Now" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即重新启动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "立即重新啟動"
+          }
+        }
+      }
+    },
+    "Restart Teleport to use the new language. Restarting stops the simulation and disconnects the device." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新启动 Teleport 以使用新语言。重新启动会停止模拟并断开设备连接。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新啟動 Teleport 以套用新語言。重新啟動會停止模擬並中斷裝置連線。"
           }
         }
       }
