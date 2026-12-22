@@ -3,7 +3,8 @@ import Foundation
 enum AppViewModelPreferences {
     static let suppressUSBPrivilegeNotice = "suppressUSBPrivilegeNotice"
     static let savedRoutes = "savedRoutes"
-    static let savedLocations = "savedLocations"
+    static let savedLocations = "savedLocationsWGS84"
+    static let savedLocationsInMapCoordinates = "savedLocations"
 }
 
 struct MovementControlVector: Equatable, Sendable {

@@ -59,10 +59,9 @@ extension AppViewModel {
         clearRouteBuilderDraft()
         routePlaybackState = .ready
 
-        if let startCoordinate = loadedRouteStartDisplayCoordinate {
+        if let startCoordinate = loadedRouteStartCoordinate {
             suppressPickedLocationPin = false
-            latitudeText = String(format: "%.6f", startCoordinate.latitude)
-            longitudeText = String(format: "%.6f", startCoordinate.longitude)
+            showInCoordinateFields(startCoordinate)
         }
 
         statusMessage = .localized(TeleportStrings.updatedSavedRouteInApp(updatedRoute.name))
@@ -99,10 +98,9 @@ extension AppViewModel {
         clearRouteBuilderDraft()
         routePlaybackState = .ready
 
-        if let startCoordinate = loadedRouteStartDisplayCoordinate {
+        if let startCoordinate = loadedRouteStartCoordinate {
             suppressPickedLocationPin = false
-            latitudeText = String(format: "%.6f", startCoordinate.latitude)
-            longitudeText = String(format: "%.6f", startCoordinate.longitude)
+            showInCoordinateFields(startCoordinate)
         }
 
         statusMessage = .localized(TeleportStrings.savedRouteAsNewCopy(savedRoute.name))
@@ -163,10 +161,9 @@ extension AppViewModel {
         loadedRoute = route
         routePlaybackState = .ready
 
-        if let startCoordinate = loadedRouteStartDisplayCoordinate {
+        if let startCoordinate = loadedRouteStartCoordinate {
             suppressPickedLocationPin = false
-            latitudeText = String(format: "%.6f", startCoordinate.latitude)
-            longitudeText = String(format: "%.6f", startCoordinate.longitude)
+            showInCoordinateFields(startCoordinate)
         }
 
         statusMessage = .localized(TeleportStrings.loadedSavedRoute(route.name))

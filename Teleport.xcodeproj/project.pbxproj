@@ -9,8 +9,11 @@
 /* Begin PBXBuildFile section */
 		9FF151F12F5D80350025CED2 /* DeviceRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151E52F5D80350025CED2 /* DeviceRegistry.swift */; };
 		9FF151F22F5D80350025CED2 /* DeviceSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151E82F5D80350025CED2 /* DeviceSidebarView.swift */; };
+		C6A100022FA0000100000001 /* ChinaMapRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A100012FA0000100000001 /* ChinaMapRegion.swift */; };
+		C6A100022FA0000100000002 /* ChinaMapOutlines.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A100012FA0000100000002 /* ChinaMapOutlines.swift */; };
 		9FF151F32F5D80350025CED2 /* LocationCoordinate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151E02F5D80350025CED2 /* LocationCoordinate.swift */; };
 		9FF151F42F5D80350025CED2 /* USBDeviceLocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151DA2F5D80350025CED2 /* USBDeviceLocationService.swift */; };
+		C6A100022FA0000100000003 /* CoordinateListStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A100012FA0000100000003 /* CoordinateListStore.swift */; };
 		9FF151F52F5D80350025CED2 /* CommandRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151E42F5D80350025CED2 /* CommandRunner.swift */; };
 		9FF151F62F5D80350025CED2 /* TeleportApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151D82F5D80350025CED2 /* TeleportApp.swift */; };
 		9FF151F72F5D80350025CED2 /* SimulatorLocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF151DC2F5D80350025CED2 /* SimulatorLocationService.swift */; };
@@ -52,8 +55,11 @@
 		9FF151DC2F5D80350025CED2 /* SimulatorLocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorLocationService.swift; sourceTree = "<group>"; };
 		9FF151DF2F5D80350025CED2 /* Device.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Device.swift; sourceTree = "<group>"; };
 		9FF151DF2F5D80350025CED3 /* RouteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteModels.swift; sourceTree = "<group>"; };
+		C6A100012FA0000100000001 /* ChinaMapRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinaMapRegion.swift; sourceTree = "<group>"; };
+		C6A100012FA0000100000002 /* ChinaMapOutlines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChinaMapOutlines.swift; sourceTree = "<group>"; };
 		9FF151E02F5D80350025CED2 /* LocationCoordinate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationCoordinate.swift; sourceTree = "<group>"; };
 		9FF151E12F5D80350025CED2 /* SimulationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationState.swift; sourceTree = "<group>"; };
+		C6A100012FA0000100000003 /* CoordinateListStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinateListStore.swift; sourceTree = "<group>"; };
 		9FF151E42F5D80350025CED2 /* CommandRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandRunner.swift; sourceTree = "<group>"; };
 		9FF151E52F5D80350025CED2 /* DeviceRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRegistry.swift; sourceTree = "<group>"; };
 		9FF151E62F5D80350025CED2 /* LocationSimulationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSimulationService.swift; sourceTree = "<group>"; };
@@ -179,6 +185,8 @@
 				9FF151DF2F5D80350025CED2 /* Device.swift */,
 				9FF151DF2F5D80350025CED3 /* RouteModels.swift */,
 				F2A200002F7200010025CED2 /* SavedLocation.swift */,
+				C6A100012FA0000100000001 /* ChinaMapRegion.swift */,
+				C6A100012FA0000100000002 /* ChinaMapOutlines.swift */,
 				9FF151E02F5D80350025CED2 /* LocationCoordinate.swift */,
 				9FF151E12F5D80350025CED2 /* SimulationState.swift */,
 			);
@@ -196,6 +204,7 @@
 		9FF151E72F5D80350025CED2 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				C6A100012FA0000100000003 /* CoordinateListStore.swift */,
 				9FF151E42F5D80350025CED2 /* CommandRunner.swift */,
 				9FF151E52F5D80350025CED2 /* DeviceRegistry.swift */,
 				C4D5E6F72F6A20010025CED2 /* GPXRouteParser.swift */,
@@ -340,11 +349,14 @@
 			files = (
 				9FF151F12F5D80350025CED2 /* DeviceRegistry.swift in Sources */,
 				9FF151F22F5D80350025CED2 /* DeviceSidebarView.swift in Sources */,
+				C6A100022FA0000100000001 /* ChinaMapRegion.swift in Sources */,
+				C6A100022FA0000100000002 /* ChinaMapOutlines.swift in Sources */,
 				9FF151F32F5D80350025CED2 /* LocationCoordinate.swift in Sources */,
 				9FF151F42F5D80350025CED2 /* USBDeviceLocationService.swift in Sources */,
 				C1D2E3F42F7001010025CED2 /* USBDeviceHelperScripts.swift in Sources */,
 				E2F3A4122F7002010025CED2 /* USBDeviceSimulationRunner.swift in Sources */,
 				A1B2C3D42F5E90010025CED2 /* USBDeviceLocationSupport.swift in Sources */,
+				C6A100022FA0000100000003 /* CoordinateListStore.swift in Sources */,
 				9FF151F52F5D80350025CED2 /* CommandRunner.swift in Sources */,
 				9FF151F62F5D80350025CED2 /* TeleportApp.swift in Sources */,
 				A7B8C9D02F5F11010025CED2 /* TeleportStrings.swift in Sources */,

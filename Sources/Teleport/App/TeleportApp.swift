@@ -44,7 +44,9 @@ struct TeleportApp: App {
                 appDelegate.shutdownHandler = {
                     await viewModel.prepareForTermination()
                 }
+                async let mapsSourceDetection: Void = AppleMapsSource.detect()
                 await viewModel.refreshDevices()
+                await mapsSourceDetection
             }
             .frame(minWidth: 1200, minHeight: 720)
         }
@@ -57,24 +59,24 @@ struct TeleportApp: App {
 }
 
 struct TeleportSettingsView: View {
-    @AppStorage(CoordinateTransformMode.defaultsKey)
-    private var coordinateTransformMode: CoordinateTransformMode = .automatic
+    @AppStorage(AppleMapsSourceSetting.defaultsKey)
+    private var mapsSource: AppleMapsSourceSetting = .automatic
 
     var body: some View {
         Form {
-            Picker(selection: $coordinateTransformMode) {
-                Text(TeleportStrings.coordinateTransformAutomatic)
-                    .tag(CoordinateTransformMode.automatic)
-                Text(TeleportStrings.coordinateTransformAlways)
-                    .tag(CoordinateTransformMode.always)
-                Text(TeleportStrings.coordinateTransformNever)
-                    .tag(CoordinateTransformMode.never)
+            Picker(selection: $mapsSource) {
+                Text(TeleportStrings.mapsSourceAutomatic)
+                    .tag(AppleMapsSourceSetting.automatic)
+                Text(TeleportStrings.mapsSourceChina)
+                    .tag(AppleMapsSourceSetting.china)
+                Text(TeleportStrings.mapsSourceInternational)
+                    .tag(AppleMapsSourceSetting.international)
             } label: {
-                Text(TeleportStrings.coordinateTransformTitle)
+                Text(TeleportStrings.mapsSourceTitle)
             }
             .pickerStyle(.radioGroup)
 
-            Text(TeleportStrings.coordinateTransformFootnote)
+            Text(TeleportStrings.mapsSourceFootnote)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

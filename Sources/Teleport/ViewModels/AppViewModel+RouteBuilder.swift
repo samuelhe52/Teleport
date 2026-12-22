@@ -305,10 +305,9 @@ extension AppViewModel {
         clearRouteBuilderDraft()
         routePlaybackState = .ready
 
-        if let startCoordinate = loadedRouteStartDisplayCoordinate {
+        if let startCoordinate = loadedRouteStartCoordinate {
             suppressPickedLocationPin = false
-            latitudeText = String(format: "%.6f", startCoordinate.latitude)
-            longitudeText = String(format: "%.6f", startCoordinate.longitude)
+            showInCoordinateFields(startCoordinate)
         }
 
         statusMessage = .localized(

@@ -2636,52 +2636,52 @@
         }
       }
     },
-    "China Map Coordinates (GCJ-02)" : {
+    "Apple Maps Data" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "中国地图坐标（GCJ-02）"
+            "value" : "Apple 地图数据"
           }
         }
       }
     },
-    "Automatic (mainland China only)" : {
+    "Detect automatically" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自动（仅限中国大陆）"
+            "value" : "自动检测"
           }
         }
       }
     },
-    "Always convert" : {
+    "China" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "始终转换"
+            "value" : "中国版"
           }
         }
       }
     },
-    "Never convert" : {
+    "International" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从不转换"
+            "value" : "国际版"
           }
         }
       }
     },
-    "Apple Maps uses GCJ-02 only in mainland China. In Hong Kong and Macau, Amap uses GCJ-02 but Google Maps does not; if the map there looks offset, choose Always convert." : {
+    "Macs in mainland China get a version of Apple Maps that also shifts Hong Kong, Macau and Taiwan to GCJ-02. If simulated locations there are about 500 m off, choose the other version." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 地图仅在中国大陆使用 GCJ-02。在香港和澳门，高德地图使用 GCJ-02，但 Google 地图不使用；如果当地地图看起来有偏移，请选择“始终转换”。"
+            "value" : "在中国大陆使用的 Mac 会加载中国版 Apple 地图，其中香港、澳门和台湾也采用 GCJ-02 偏移坐标。如果在这些地区模拟的位置偏差约 500 米，请改选另一个版本。"
           }
         }
       }

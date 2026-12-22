@@ -28,8 +28,7 @@ extension AppViewModel {
     }
 
     func loadSavedLocation(_ location: SavedLocation) {
-        latitudeText = String(format: "%.6f", location.coordinate.latitude)
-        longitudeText = String(format: "%.6f", location.coordinate.longitude)
+        showInCoordinateFields(location.coordinate)
         statusMessage = .localized(TeleportStrings.loadedSavedLocation(location.name))
     }
 
@@ -62,7 +61,8 @@ extension AppViewModel {
 
     func copySavedLocationCoordinates(_ location: SavedLocation) {
         NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(location.coordinate.formatted, forType: .string)
+        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: location.coordinate)
+        NSPasteboard.general.setString(mapCoordinate.formatted, forType: .string)
         statusMessage = .localized(TeleportStrings.copiedSavedLocationCoordinates(location.name))
     }
 }

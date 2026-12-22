@@ -18,6 +18,7 @@ enum DeviceConnectionState: Equatable, Sendable {
 enum SimulationRunState: Equatable, Sendable {
     case idle
     case starting
+    /// The location sent to the device, in WGS-84.
     case simulating(LocationCoordinate)
     case stopping
     case failed(UserFacingText)

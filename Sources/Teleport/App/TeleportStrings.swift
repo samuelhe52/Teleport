@@ -78,12 +78,12 @@ enum TeleportStrings {
     static let routeBuilderSave: LocalizedStringResource = "Save"
     static let routeBuilderCancel: LocalizedStringResource = "Cancel"
     static let routeBuilderDiscardEdit: LocalizedStringResource = "Discard Edit"
-    static let coordinateTransformTitle: LocalizedStringResource = "China Map Coordinates (GCJ-02)"
-    static let coordinateTransformAutomatic: LocalizedStringResource = "Automatic (mainland China only)"
-    static let coordinateTransformAlways: LocalizedStringResource = "Always convert"
-    static let coordinateTransformNever: LocalizedStringResource = "Never convert"
-    static let coordinateTransformFootnote: LocalizedStringResource =
-        "Apple Maps uses GCJ-02 only in mainland China. In Hong Kong and Macau, Amap uses GCJ-02 but Google Maps does not; if the map there looks offset, choose Always convert."
+    static let mapsSourceTitle: LocalizedStringResource = "Apple Maps Data"
+    static let mapsSourceAutomatic: LocalizedStringResource = "Detect automatically"
+    static let mapsSourceChina: LocalizedStringResource = "China"
+    static let mapsSourceInternational: LocalizedStringResource = "International"
+    static let mapsSourceFootnote: LocalizedStringResource =
+        "Macs in mainland China get a version of Apple Maps that also shifts Hong Kong, Macau and Taiwan to GCJ-02. If simulated locations there are about 500 m off, choose the other version."
     static let routeBuilderDefaultName: LocalizedStringResource = "Waypoint Route"
     static let routeSourceGPX: LocalizedStringResource = "GPX"
     static let routeSourceDrawn: LocalizedStringResource = "Drawn"
