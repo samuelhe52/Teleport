@@ -4,6 +4,12 @@
 
 All notable changes to Teleport are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Added a menu next to the coordinate fields to enter, show and copy coordinates as GCJ-02 or WGS-84. It appears only where the two differ, such as mainland China.
+
 ## v0.5.0 - 2026-12-23
 
 ### Added

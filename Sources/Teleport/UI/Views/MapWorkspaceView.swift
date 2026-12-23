@@ -108,6 +108,19 @@ struct MapWorkspaceView: View {
                 }
                 .frame(maxWidth: .infinity)
 
+                if viewModel.coordinateFormatMatters {
+                    Picker(selection: $viewModel.coordinateFormat) {
+                        Text(TeleportStrings.coordinateFormatMap).tag(CoordinateFormat.map)
+                        Text(TeleportStrings.coordinateFormatWGS84).tag(CoordinateFormat.wgs84)
+                    } label: {
+                        Text(TeleportStrings.coordinateFormatTitle)
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .fixedSize()
+                    .help(Text(TeleportStrings.coordinateFormatHelp))
+                }
+
                 Button {
                     viewModel.saveCurrentLocation()
                 } label: {
@@ -125,11 +138,14 @@ struct MapWorkspaceView: View {
         .onChange(of: viewModel.longitudeText) { _, _ in
             scheduleManualCoordinateSync()
         }
+        .onChange(of: viewModel.coordinateFormat) { _, _ in
+            syncToReinterpretedCoordinate()
+        }
         .onChange(of: detectedMapsSource) { _, _ in
-            reloadStoredCoordinates()
+            applyMapsSourceChange()
         }
         .onChange(of: mapsSourceSetting) { _, _ in
-            reloadStoredCoordinates()
+            applyMapsSourceChange()
         }
         .task {
             startupLocationModel.requestLocationIfNeeded()
@@ -149,9 +165,15 @@ struct MapWorkspaceView: View {
         }
     }
 
-    private func reloadStoredCoordinates() {
+    private func applyMapsSourceChange() {
         viewModel.reloadSavedLocations()
         searchModel.loadHistory()
+        viewModel.refreshCoordinateFields()
+
+        // Without a pin yet, leave the default coordinate for the startup location to replace.
+        if lastSyncedManualCoordinate != nil {
+            syncToReinterpretedCoordinate()
+        }
     }
 
     private func selectCompletion(_ completion: LocationSearchCompletion) async {
@@ -221,6 +243,18 @@ struct MapWorkspaceView: View {
                 syncPickedCoordinate(to: coordinate)
             }
         }
+    }
+
+    /// Moves the pin if the coordinate format or Apple Maps data set changed where the coordinate is drawn.
+    private func syncToReinterpretedCoordinate() {
+        pendingCoordinateSyncTask?.cancel()
+
+        guard let coordinate = parsedManualCoordinate, coordinate != lastSyncedManualCoordinate else {
+            return
+        }
+
+        viewModel.suppressPickedLocationPin = false
+        syncPickedCoordinate(to: coordinate)
     }
 
     private var parsedManualCoordinate: LocationCoordinate? {

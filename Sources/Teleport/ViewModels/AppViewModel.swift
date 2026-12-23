@@ -54,9 +54,22 @@ final class AppViewModel {
     }
     var showsUSBPrivilegeNotice: Bool = false
     var showsPythonDependencyGuide: PythonDependencyInstallGuide?
-    // The coordinate fields hold map coordinates. Everything else in the model is WGS-84.
+    // The coordinate fields hold coordinates in `coordinateFormat`. Everything else in the model is WGS-84.
     var latitudeText: String = "37.3346"
     var longitudeText: String = "-122.0090"
+    /// Changing this rewrites a location Teleport put in the fields, so it stays in place.
+    ///
+    /// Text the user typed is kept and read in the new format instead.
+    var coordinateFormat: CoordinateFormat {
+        didSet {
+            guard coordinateFormat != oldValue else {
+                return
+            }
+
+            defaults.set(coordinateFormat.rawValue, forKey: AppViewModelPreferences.coordinateFormat)
+            refreshCoordinateFields()
+        }
+    }
     var statusMessage: UserFacingText = .localized(TeleportStrings.readyToDiscoverDevices)
     var isSimulationActionInFlight: Bool = false
     var suppressUSBPrivilegeNotice: Bool
@@ -85,8 +98,34 @@ final class AppViewModel {
     var routePlaybackFixedIntervalSeconds: Double = 0.25
     var routePlaybackTravelSpeedMetersPerSecond: Double = 5.0
 
-    /// The WGS-84 location last shown in the coordinate fields, with the text it was shown as.
-    private var shownLocation: (latitudeText: String, longitudeText: String, coordinate: LocationCoordinate)?
+    /// A location Teleport put in the coordinate fields, with the text it was shown as.
+    private struct ShownLocation {
+        let latitudeText: String
+        let longitudeText: String
+        let position: ShownPosition
+    }
+
+    /// Keeps the coordinate as it was given, so the other one follows changes to the Apple Maps data set.
+    private enum ShownPosition {
+        case map(LocationCoordinate)
+        case simulation(LocationCoordinate)
+
+        var mapCoordinate: LocationCoordinate {
+            switch self {
+            case .map(let coordinate): coordinate
+            case .simulation(let coordinate): ChinaCoordinateTransform.displayCoordinate(for: coordinate)
+            }
+        }
+
+        var simulationCoordinate: LocationCoordinate {
+            switch self {
+            case .map(let coordinate): ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: coordinate)
+            case .simulation(let coordinate): coordinate
+            }
+        }
+    }
+
+    private var shownLocation: ShownLocation?
 
     @ObservationIgnored var movementLoopTask: Task<Void, Never>?
     @ObservationIgnored var routePlaybackTask: Task<Void, Never>?
@@ -95,6 +134,9 @@ final class AppViewModel {
     init(registry: DeviceRegistry, defaults: UserDefaults = .standard) {
         self.registry = registry
         self.defaults = defaults
+        self.coordinateFormat =
+            defaults.string(forKey: AppViewModelPreferences.coordinateFormat).flatMap(CoordinateFormat.init(rawValue:))
+            ?? .map
         self.suppressUSBPrivilegeNotice = defaults.bool(forKey: AppViewModelPreferences.suppressUSBPrivilegeNotice)
         self.movementSpeedMetersPerSecond = Self.defaultMovementSpeedMetersPerSecond
         self.movementTickIntervalSeconds = Self.defaultMovementTickIntervalSeconds
@@ -159,30 +201,78 @@ final class AppViewModel {
 
     /// The WGS-84 location in the coordinate fields.
     ///
-    /// Converts the text only if it was picked on the map or typed. Near a border, converting a known location
+    /// Converts the text only if it was typed. Near a border, converting a known location
     /// to map coordinates and back can move it by about 600 m.
     var currentCoordinate: LocationCoordinate? {
-        if let shownLocation, shownLocation.latitudeText == latitudeText,
-            shownLocation.longitudeText == longitudeText
-        {
-            return shownLocation.coordinate
+        if let shownLocation = uneditedShownLocation {
+            return shownLocation.position.simulationCoordinate
         }
 
-        return currentMapCoordinate.map(ChinaCoordinateTransform.simulationCoordinate(fromDisplayed:))
+        switch coordinateFormat {
+        case .map: return enteredCoordinate.map(ChinaCoordinateTransform.simulationCoordinate(fromDisplayed:))
+        case .wgs84: return enteredCoordinate
+        }
+    }
+
+    /// Where the location in the coordinate fields is drawn on the map.
+    var currentMapCoordinate: LocationCoordinate? {
+        if let shownLocation = uneditedShownLocation {
+            return shownLocation.position.mapCoordinate
+        }
+
+        switch coordinateFormat {
+        case .map: return enteredCoordinate
+        case .wgs84: return enteredCoordinate.map(ChinaCoordinateTransform.displayCoordinate(for:))
+        }
+    }
+
+    /// Whether the numbers in the coordinate fields mean different places in the two formats.
+    var coordinateFormatMatters: Bool {
+        guard let enteredCoordinate else {
+            return false
+        }
+
+        return ChinaCoordinateTransform.displayCoordinate(for: enteredCoordinate) != enteredCoordinate
+            || ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: enteredCoordinate) != enteredCoordinate
     }
 
     func showInCoordinateFields(_ coordinate: LocationCoordinate) {
-        showInCoordinateFields(mapCoordinate: ChinaCoordinateTransform.displayCoordinate(for: coordinate))
-        shownLocation = (latitudeText, longitudeText, coordinate)
+        show(.simulation(coordinate))
     }
 
     func showInCoordinateFields(mapCoordinate: LocationCoordinate) {
-        shownLocation = nil
-        latitudeText = String(format: "%.6f", mapCoordinate.latitude)
-        longitudeText = String(format: "%.6f", mapCoordinate.longitude)
+        show(.map(mapCoordinate))
     }
 
-    var currentMapCoordinate: LocationCoordinate? {
+    /// Rewrites a location Teleport put in the fields after the format or the Apple Maps data set changes.
+    func refreshCoordinateFields() {
+        if let shownLocation = uneditedShownLocation {
+            show(shownLocation.position)
+        }
+    }
+
+    private func show(_ position: ShownPosition) {
+        let shown = coordinateFormat == .map ? position.mapCoordinate : position.simulationCoordinate
+        latitudeText = String(format: "%.6f", shown.latitude)
+        longitudeText = String(format: "%.6f", shown.longitude)
+        shownLocation = ShownLocation(
+            latitudeText: latitudeText,
+            longitudeText: longitudeText,
+            position: position
+        )
+    }
+
+    private var uneditedShownLocation: ShownLocation? {
+        guard let shownLocation, shownLocation.latitudeText == latitudeText,
+            shownLocation.longitudeText == longitudeText
+        else {
+            return nil
+        }
+
+        return shownLocation
+    }
+
+    private var enteredCoordinate: LocationCoordinate? {
         guard
             let latitude = Double(latitudeText),
             let longitude = Double(longitudeText),

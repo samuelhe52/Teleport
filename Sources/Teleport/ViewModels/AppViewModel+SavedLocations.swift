@@ -61,8 +61,8 @@ extension AppViewModel {
 
     func copySavedLocationCoordinates(_ location: SavedLocation) {
         NSPasteboard.general.clearContents()
-        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: location.coordinate)
-        NSPasteboard.general.setString(mapCoordinate.formatted, forType: .string)
+        let coordinate = coordinateFormat.coordinate(for: location.coordinate)
+        NSPasteboard.general.setString(coordinate.formatted, forType: .string)
         statusMessage = .localized(TeleportStrings.copiedSavedLocationCoordinates(location.name))
     }
 }

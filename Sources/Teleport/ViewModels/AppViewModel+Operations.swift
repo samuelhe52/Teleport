@@ -363,15 +363,15 @@ extension AppViewModel {
         }
     }
 
-    /// Includes the coordinate sent to the device when it differs from the one on the map.
+    /// Includes the coordinate sent to the device when it differs from the one shown.
     private func simulationStatus(
         for coordinate: LocationCoordinate,
         on device: Device,
         moving: Bool
     ) -> LocalizedStringResource {
-        let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
-        let shown = mapCoordinate.formatted
-        guard mapCoordinate != coordinate else {
+        let shownCoordinate = coordinateFormat.coordinate(for: coordinate)
+        let shown = shownCoordinate.formatted
+        guard shownCoordinate != coordinate else {
             return moving
                 ? TeleportStrings.movingCoordinate(shown, on: device.name)
                 : TeleportStrings.simulatingCoordinate(shown, on: device.name)

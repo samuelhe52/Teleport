@@ -2,6 +2,7 @@ import Foundation
 
 enum AppViewModelPreferences {
     static let suppressUSBPrivilegeNotice = "suppressUSBPrivilegeNotice"
+    static let coordinateFormat = "coordinateFormat"
     static let savedRoutes = "savedRoutes"
     static let savedLocations = "savedLocationsWGS84"
     static let savedLocationsInMapCoordinates = "savedLocations"

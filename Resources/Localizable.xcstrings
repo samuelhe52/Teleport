@@ -4190,6 +4190,70 @@
         }
       }
     },
+    "Coordinate System" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "坐标系"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "座標系統"
+          }
+        }
+      }
+    },
+    "Map (GCJ-02)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地图 (GCJ-02)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地圖 (GCJ-02)"
+          }
+        }
+      }
+    },
+    "GPS (WGS-84)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS (WGS-84)"
+          }
+        }
+      }
+    },
+    "The coordinate system of these numbers. Apple Maps and Amap use GCJ-02 here. GPS devices, GPX files, OpenStreetMap and Wikipedia use WGS-84." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这组数字所用的坐标系。此处 Apple 地图和高德地图使用 GCJ-02；GPS 设备、GPX 文件、OpenStreetMap 和维基百科使用 WGS-84。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這組數字所用的座標系統。此處 Apple 地圖和高德地圖使用 GCJ-02；GPS 裝置、GPX 檔案、OpenStreetMap 和維基百科使用 WGS-84。"
+          }
+        }
+      }
+    },
     "Apple Maps Data" : {
       "localizations" : {
         "zh-Hans" : {

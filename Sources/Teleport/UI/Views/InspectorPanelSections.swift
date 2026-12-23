@@ -145,12 +145,12 @@ fileprivate struct InspectorSimulationStatusRowView: View {
             Spacer(minLength: 8)
 
             if case .simulating(let coordinate) = viewModel.simulationState {
-                let mapCoordinate = ChinaCoordinateTransform.displayCoordinate(for: coordinate)
+                let shownCoordinate = viewModel.coordinateFormat.coordinate(for: coordinate)
                 Button {
-                    copyCoordinates(mapCoordinate.formatted)
+                    copyCoordinates(shownCoordinate.formatted)
                 } label: {
                     HStack(spacing: 6) {
-                        Text(mapCoordinate.formatted)
+                        Text(shownCoordinate.formatted)
                         Image(systemName: "doc.on.doc")
                             .font(.caption2.weight(.bold))
                     }
