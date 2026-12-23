@@ -67,9 +67,7 @@ final class AppViewModel {
             }
 
             defaults.set(coordinateFormat.rawValue, forKey: AppViewModelPreferences.coordinateFormat)
-            if let shownLocation = uneditedShownLocation {
-                show(shownLocation.simulationCoordinate, mapCoordinate: shownLocation.mapCoordinate)
-            }
+            refreshCoordinateFields()
         }
     }
     var statusMessage: UserFacingText = .localized(TeleportStrings.readyToDiscoverDevices)
@@ -104,8 +102,27 @@ final class AppViewModel {
     private struct ShownLocation {
         let latitudeText: String
         let longitudeText: String
-        let simulationCoordinate: LocationCoordinate
-        let mapCoordinate: LocationCoordinate
+        let position: ShownPosition
+    }
+
+    /// Keeps the coordinate as it was given, so the other one follows changes to the Apple Maps data set.
+    private enum ShownPosition {
+        case map(LocationCoordinate)
+        case simulation(LocationCoordinate)
+
+        var mapCoordinate: LocationCoordinate {
+            switch self {
+            case .map(let coordinate): coordinate
+            case .simulation(let coordinate): ChinaCoordinateTransform.displayCoordinate(for: coordinate)
+            }
+        }
+
+        var simulationCoordinate: LocationCoordinate {
+            switch self {
+            case .map(let coordinate): ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: coordinate)
+            case .simulation(let coordinate): coordinate
+            }
+        }
     }
 
     private var shownLocation: ShownLocation?
@@ -188,7 +205,7 @@ final class AppViewModel {
     /// to map coordinates and back can move it by about 600 m.
     var currentCoordinate: LocationCoordinate? {
         if let shownLocation = uneditedShownLocation {
-            return shownLocation.simulationCoordinate
+            return shownLocation.position.simulationCoordinate
         }
 
         switch coordinateFormat {
@@ -200,7 +217,7 @@ final class AppViewModel {
     /// Where the location in the coordinate fields is drawn on the map.
     var currentMapCoordinate: LocationCoordinate? {
         if let shownLocation = uneditedShownLocation {
-            return shownLocation.mapCoordinate
+            return shownLocation.position.mapCoordinate
         }
 
         switch coordinateFormat {
@@ -220,25 +237,28 @@ final class AppViewModel {
     }
 
     func showInCoordinateFields(_ coordinate: LocationCoordinate) {
-        show(coordinate, mapCoordinate: ChinaCoordinateTransform.displayCoordinate(for: coordinate))
+        show(.simulation(coordinate))
     }
 
     func showInCoordinateFields(mapCoordinate: LocationCoordinate) {
-        show(
-            ChinaCoordinateTransform.simulationCoordinate(fromDisplayed: mapCoordinate),
-            mapCoordinate: mapCoordinate
-        )
+        show(.map(mapCoordinate))
     }
 
-    private func show(_ simulationCoordinate: LocationCoordinate, mapCoordinate: LocationCoordinate) {
-        let shown = coordinateFormat == .map ? mapCoordinate : simulationCoordinate
+    /// Rewrites a location Teleport put in the fields after the format or the Apple Maps data set changes.
+    func refreshCoordinateFields() {
+        if let shownLocation = uneditedShownLocation {
+            show(shownLocation.position)
+        }
+    }
+
+    private func show(_ position: ShownPosition) {
+        let shown = coordinateFormat == .map ? position.mapCoordinate : position.simulationCoordinate
         latitudeText = String(format: "%.6f", shown.latitude)
         longitudeText = String(format: "%.6f", shown.longitude)
         shownLocation = ShownLocation(
             latitudeText: latitudeText,
             longitudeText: longitudeText,
-            simulationCoordinate: simulationCoordinate,
-            mapCoordinate: mapCoordinate
+            position: position
         )
     }
 

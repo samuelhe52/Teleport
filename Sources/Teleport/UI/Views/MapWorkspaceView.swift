@@ -142,10 +142,10 @@ struct MapWorkspaceView: View {
             syncToReinterpretedCoordinate()
         }
         .onChange(of: detectedMapsSource) { _, _ in
-            reloadStoredCoordinates()
+            applyMapsSourceChange()
         }
         .onChange(of: mapsSourceSetting) { _, _ in
-            reloadStoredCoordinates()
+            applyMapsSourceChange()
         }
         .task {
             startupLocationModel.requestLocationIfNeeded()
@@ -165,9 +165,11 @@ struct MapWorkspaceView: View {
         }
     }
 
-    private func reloadStoredCoordinates() {
+    private func applyMapsSourceChange() {
         viewModel.reloadSavedLocations()
         searchModel.loadHistory()
+        viewModel.refreshCoordinateFields()
+        syncToReinterpretedCoordinate()
     }
 
     private func selectCompletion(_ completion: LocationSearchCompletion) async {
@@ -239,7 +241,7 @@ struct MapWorkspaceView: View {
         }
     }
 
-    /// Moves the pin if changing the coordinate format changed which place the typed text means.
+    /// Moves the pin if the coordinate format or Apple Maps data set changed where the coordinate is drawn.
     private func syncToReinterpretedCoordinate() {
         pendingCoordinateSyncTask?.cancel()
 
