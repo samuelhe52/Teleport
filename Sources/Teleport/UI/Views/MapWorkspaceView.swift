@@ -108,6 +108,19 @@ struct MapWorkspaceView: View {
                 }
                 .frame(maxWidth: .infinity)
 
+                if viewModel.coordinateFormatMatters {
+                    Picker(selection: $viewModel.coordinateFormat) {
+                        Text(TeleportStrings.coordinateFormatMap).tag(CoordinateFormat.map)
+                        Text(TeleportStrings.coordinateFormatWGS84).tag(CoordinateFormat.wgs84)
+                    } label: {
+                        Text(TeleportStrings.coordinateFormatTitle)
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .fixedSize()
+                    .help(Text(TeleportStrings.coordinateFormatHelp))
+                }
+
                 Button {
                     viewModel.saveCurrentLocation()
                 } label: {
@@ -124,6 +137,9 @@ struct MapWorkspaceView: View {
         }
         .onChange(of: viewModel.longitudeText) { _, _ in
             scheduleManualCoordinateSync()
+        }
+        .onChange(of: viewModel.coordinateFormat) { _, _ in
+            syncToReinterpretedCoordinate()
         }
         .onChange(of: detectedMapsSource) { _, _ in
             reloadStoredCoordinates()
@@ -221,6 +237,18 @@ struct MapWorkspaceView: View {
                 syncPickedCoordinate(to: coordinate)
             }
         }
+    }
+
+    /// Moves the pin if changing the coordinate format changed which place the typed text means.
+    private func syncToReinterpretedCoordinate() {
+        pendingCoordinateSyncTask?.cancel()
+
+        guard let coordinate = parsedManualCoordinate, coordinate != lastSyncedManualCoordinate else {
+            return
+        }
+
+        viewModel.suppressPickedLocationPin = false
+        syncPickedCoordinate(to: coordinate)
     }
 
     private var parsedManualCoordinate: LocationCoordinate? {

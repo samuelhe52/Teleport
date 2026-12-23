@@ -289,7 +289,7 @@ struct MapWorkspaceSearchOverlayView: View {
                                                 }
 
                                                 Text(
-                                                    ChinaCoordinateTransform.displayCoordinate(for: entry.coordinate)
+                                                    viewModel.coordinateFormat.coordinate(for: entry.coordinate)
                                                         .formatted
                                                 )
                                                 .font(.caption2)
@@ -448,7 +448,7 @@ fileprivate struct SavedLocationRowView: View {
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
 
-                    Text(ChinaCoordinateTransform.displayCoordinate(for: location.coordinate).formatted)
+                    Text(viewModel.coordinateFormat.coordinate(for: location.coordinate).formatted)
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
 

@@ -64,6 +64,24 @@ struct LocationCoordinate: Equatable, Hashable, Codable, Sendable {
     }
 }
 
+/// The coordinate system Teleport shows, copies and accepts coordinates in.
+///
+/// The two differ only where Apple Maps draws shifted tiles.
+enum CoordinateFormat: String, CaseIterable, Identifiable, Sendable {
+    /// As drawn on the map: GCJ-02 where Apple Maps is shifted.
+    case map
+    case wgs84
+
+    var id: String { rawValue }
+
+    func coordinate(for simulationCoordinate: LocationCoordinate) -> LocationCoordinate {
+        switch self {
+        case .map: ChinaCoordinateTransform.displayCoordinate(for: simulationCoordinate)
+        case .wgs84: simulationCoordinate
+        }
+    }
+}
+
 enum ChinaCoordinateTransform {
     private static let a = 6378245.0
     private static let ee = 0.00669342162296594323

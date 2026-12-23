@@ -83,6 +83,11 @@ enum TeleportStrings {
     static let languageRestartHint: LocalizedStringResource =
         "Restart Teleport to use the new language. Restarting stops the simulation and disconnects the device."
     static let languageRestartNow: LocalizedStringResource = "Restart Now"
+    static let coordinateFormatTitle: LocalizedStringResource = "Coordinate System"
+    static let coordinateFormatMap: LocalizedStringResource = "Map (GCJ-02)"
+    static let coordinateFormatWGS84: LocalizedStringResource = "GPS (WGS-84)"
+    static let coordinateFormatHelp: LocalizedStringResource =
+        "The coordinate system of these numbers. Apple Maps and Amap use GCJ-02 here. GPS devices, GPX files, OpenStreetMap and Wikipedia use WGS-84."
     static let mapsSourceTitle: LocalizedStringResource = "Apple Maps Data"
     static let mapsSourceAutomatic: LocalizedStringResource = "Detect automatically"
     static let mapsSourceAutomaticChina: LocalizedStringResource = "Detect automatically (detected: China)"
