@@ -4,11 +4,15 @@
 
 All notable changes to Teleport are documented in this file.
 
-## Unreleased
+## v0.5.1 - 2026-12-23
 
 ### Added
 
 - Added a menu next to the coordinate fields to enter, show and copy coordinates as GCJ-02 or WGS-84. It appears only where the two differ, such as mainland China.
+
+### Fixed
+
+- Fixed the pin and coordinate fields not updating when the Apple Maps data set changes.
 
 ## v0.5.0 - 2026-12-23
 
