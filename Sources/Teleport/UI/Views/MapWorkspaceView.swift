@@ -169,7 +169,11 @@ struct MapWorkspaceView: View {
         viewModel.reloadSavedLocations()
         searchModel.loadHistory()
         viewModel.refreshCoordinateFields()
-        syncToReinterpretedCoordinate()
+
+        // Without a pin yet, leave the default coordinate for the startup location to replace.
+        if lastSyncedManualCoordinate != nil {
+            syncToReinterpretedCoordinate()
+        }
     }
 
     private func selectCompletion(_ completion: LocationSearchCompletion) async {
